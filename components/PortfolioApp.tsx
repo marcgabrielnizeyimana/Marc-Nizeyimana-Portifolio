@@ -1,0 +1,215 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { PROFILE_DATA } from '@/lib/profile-data';
+import { Division, Project } from '@/lib/types';
+import AboutSection from './AboutSection';
+import ContactSection from './ContactSection';
+import DivisionWorkspace from './DivisionWorkspace';
+import LandingPortals from './LandingPortals';
+import Navbar from './Navbar';
+import ProjectDetailModal from './ProjectDetailModal';
+import ProjectManagerModal from './ProjectManagerModal';
+import AmbientParticlesCanvas from './three/AmbientParticlesCanvas';
+
+interface PortfolioAppProps {
+  initialProjects: Project[];
+  initialView?: 'landing' | Division;
+}
+
+export default function PortfolioApp({
+  initialProjects,
+  initialView = 'landing',
+}: PortfolioAppProps) {
+  const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [activeView, setActiveView] = useState<'landing' | Division>(initialView);
+  const [activeNav, setActiveNav] = useState<'home' | 'about' | 'contact'>('home');
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [managerOpen, setManagerOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const contactEl = document.getElementById('contact');
+      const aboutEl = document.getElementById('about');
+      const y = window.scrollY + 180;
+
+      if (contactEl && y >= contactEl.offsetTop) {
+        setActiveNav('contact');
+      } else if (aboutEl && y >= aboutEl.offsetTop) {
+        setActiveNav('about');
+      } else {
+        setActiveNav('home');
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const syncUrlDivision = useCallback((nextView: 'landing' | Division) => {
+    if (typeof window === 'undefined') return;
+    const url = new URL(window.location.href);
+    if (nextView === 'landing') {
+      url.searchParams.delete('division');
+    } else {
+      url.searchParams.set('division', nextView);
+    }
+    window.history.replaceState({}, '', url.toString());
+  }, []);
+
+  const handleSelectDivision = useCallback(
+    (division: Division) => {
+      setActiveView(division);
+      setActiveNav('home');
+      syncUrlDivision(division);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [syncUrlDivision]
+  );
+
+  const handleGoHome = useCallback(() => {
+    setActiveView('landing');
+    setActiveNav('home');
+    syncUrlDivision('landing');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [syncUrlDivision]);
+
+  const handleNavigateSection = useCallback((sectionId: 'about' | 'contact') => {
+    setActiveNav(sectionId);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const webCount = useMemo(
+    () => projects.filter((p) => p.division === 'web').length,
+    [projects]
+  );
+  const dataCount = useMemo(
+    () => projects.filter((p) => p.division === 'data').length,
+    [projects]
+  );
+
+  return (
+    <div
+      className="relative min-h-screen bg-[#ECF0F3] text-[#3C3E41]"
+      data-active-view={activeView}
+    >
+      <AmbientParticlesCanvas />
+
+      <Navbar
+        activeDivision={activeView}
+        activeNav={activeNav}
+        onGoHome={handleGoHome}
+        onNavigateSection={handleNavigateSection}
+        onOpenManager={() => setManagerOpen(true)}
+      />
+
+      <main className="relative z-10">
+        <div className="relative">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {activeView === 'landing' ? (
+              <motion.div
+                key="view-landing"
+                initial={{ opacity: 0, y: 18, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.985 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <LandingPortals
+                  webCount={webCount}
+                  dataCount={dataCount}
+                  onSelectDivision={handleSelectDivision}
+                />
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`view-${activeView}`}
+                initial={{ opacity: 0, y: 18, scale: 0.99 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.985 }}
+                transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <DivisionWorkspace
+                  division={activeView}
+                  projects={projects}
+                  onBackToLanding={handleGoHome}
+                  onSwitchDivision={handleSelectDivision}
+                  onSelectProject={setSelectedProject}
+                  onOpenManagerForDivision={() => setManagerOpen(true)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <AboutSection />
+        <ContactSection />
+      </main>
+
+      {/* Clean Quiet Footer */}
+      <footer className="relative z-10 border-t border-[#DCE1E4] bg-[#E5E9EE] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#64748B] sm:flex-row sm:items-center sm:px-6">
+          <div>
+            © {new Date().getFullYear()} {PROFILE_DATA.fullName}. All rights reserved.
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 font-medium">
+            <button
+              type="button"
+              onClick={handleGoHome}
+              className="transition-colors hover:text-[#FF014F]"
+            >
+              Divisions
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectDivision('web')}
+              className="transition-colors hover:text-[#FF014F]"
+            >
+              Web Development
+            </button>
+            <button
+              type="button"
+              onClick={() => handleSelectDivision('data')}
+              className="transition-colors hover:text-[#FF014F]"
+            >
+              Data Analytics
+            </button>
+            <button
+              type="button"
+              onClick={() => setManagerOpen(true)}
+              className="transition-colors hover:text-[#FF014F]"
+            >
+              Manage Projects
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <ProjectDetailModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+
+      {managerOpen && (
+        <ProjectManagerModal
+          key={activeView === 'data' ? 'data' : 'web'}
+          isOpen={managerOpen}
+          defaultDivision={activeView === 'data' ? 'data' : 'web'}
+          projects={projects}
+          onClose={() => setManagerOpen(false)}
+          onProjectsUpdated={(updated) => {
+            setProjects(updated);
+            if (selectedProject) {
+              const refreshed = updated.find((p) => p.id === selectedProject.id) || null;
+              setSelectedProject(refreshed);
+            }
+          }}
+        />
+      )}
+    </div>
+  );
+}
