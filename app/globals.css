@@ -1,8 +1,12 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 @layer base {
   :root {
     color-scheme: light;
+    --font-outfit: "Outfit", "Noto Sans", system-ui, -apple-system, sans-serif;
+    --font-jakarta: "Plus Jakarta Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --bg-canvas: #ecf0f3;
     --bg-surface: #f4f7f9;
     --bg-card-from: #e2e8ec;

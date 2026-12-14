@@ -1,32 +1,33 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Award,
+  BadgeCheck,
   Briefcase,
-  Code2,
-  Database,
+  ChevronRight,
+  Eye,
   FileText,
   GraduationCap,
   Languages,
-  ShieldCheck,
 } from 'lucide-react';
-import { PROFILE_DATA } from '@/lib/profile-data';
+import { CertificationItem, PROFILE_DATA, SkillCategory } from '@/lib/profile-data';
+import AboutResumeVisual3D from './AboutResumeVisual3D';
+import { RevealBlock, TiltCard } from './motion/InteractiveMotion';
+import { getSkillGroupIcon, getSkillItemIcon } from './SkillIcons';
 
-function getSkillGroupIcon(id: string) {
-  switch (id) {
-    case 'web-development':
-      return <Code2 className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
-    case 'data-analytics':
-      return <Database className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
-    default:
-      return <ShieldCheck className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
-  }
+interface AboutSectionProps {
+  onSelectCertification?: (certification: CertificationItem) => void;
+  onSelectSkillCategory?: (category: SkillCategory) => void;
+  onViewCv?: () => void;
 }
 
-export default function AboutSection() {
+export default function AboutSection({
+  onSelectCertification,
+  onSelectSkillCategory,
+  onViewCv,
+}: AboutSectionProps) {
   const [activeSkillTab, setActiveSkillTab] = useState<string>('all');
 
   const visibleSkillGroups =
@@ -50,16 +51,7 @@ export default function AboutSection() {
             className="lg:col-span-4"
           >
             <div className="neu-surface overflow-hidden rounded-2xl p-5">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#E2E8EC]">
-                <Image
-                  src={PROFILE_DATA.photoPath}
-                  alt="Portrait of Marc Gabriel Nizeyimana"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 360px"
-                  referrerPolicy="no-referrer"
-                  className="object-cover object-top"
-                />
-              </div>
+              <AboutResumeVisual3D />
 
               <div className="mt-5 space-y-2 border-t border-[#DCE1E4] pt-4">
                 <h3 className="text-base font-bold text-[#1E2125]">
@@ -78,23 +70,36 @@ export default function AboutSection() {
                   </span>
                 </div>
 
-                <motion.a
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={PROFILE_DATA.cvPdfPath}
-                  download="Marc_Gabriel_Nizeyimana_CV.pdf"
-                  className="neu-surface-sm mt-3 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
-                >
-                  <FileText className="h-4 w-4" strokeWidth={1.5} />
-                  <span>Download CV (PDF)</span>
-                </motion.a>
+                <div className="mt-3 grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
+                  <motion.button
+                    type="button"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => onViewCv?.()}
+                    className="neu-button-rose inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
+                  >
+                    <Eye className="h-4 w-4" strokeWidth={1.6} />
+                    <span>See CV</span>
+                  </motion.button>
+
+                  <motion.a
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    href={PROFILE_DATA.cvPdfPath}
+                    download="Marc_Gabriel_Nizeyimana_CV.pdf"
+                    className="neu-surface-sm inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
+                  >
+                    <FileText className="h-4 w-4" strokeWidth={1.5} />
+                    <span>Download CV (PDF)</span>
+                  </motion.a>
+                </div>
               </div>
             </div>
           </motion.div>
 
           {/* Background, Experience, Skills & Certifications Column */}
           <div className="space-y-10 lg:col-span-8">
-            <div>
+            <RevealBlock>
               <p className="text-xs font-medium tracking-wider text-[#FF014F]">
                 Features &amp; Background
               </p>
@@ -104,7 +109,7 @@ export default function AboutSection() {
               <p className="mt-4 text-base leading-relaxed text-[#3C3E41]">
                 {PROFILE_DATA.aboutSummary}
               </p>
-            </div>
+            </RevealBlock>
 
             {/* Interactive Skill Categories */}
             <div>
@@ -160,69 +165,104 @@ export default function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {visibleSkillGroups.map((group) => (
-                  <motion.div
-                    key={group.id}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="neu-surface rounded-2xl p-6"
-                  >
-                    <div className="mb-3">{getSkillGroupIcon(group.id)}</div>
-                    <h4 className="text-base font-bold text-[#1E2125]">{group.title}</h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
-                      {group.subtitle}
-                    </p>
-                    <ul className="mt-4 space-y-2 border-t border-[#DCE1E4] pt-3">
-                      {group.items.map((item) => (
-                        <li
-                          key={item}
-                          className="font-mono text-xs font-medium text-[#3C3E41]"
+              <motion.div
+                layout
+                className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                <AnimatePresence mode="popLayout">
+                  {visibleSkillGroups.map((group, idx) => (
+                    <motion.div
+                      key={group.id}
+                      layout
+                      initial={{ opacity: 0, y: 14, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.24, delay: idx * 0.04 }}
+                    >
+                      <TiltCard
+                        maxTilt={3}
+                        hoverY={-5}
+                        className="neu-surface h-full rounded-2xl"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => onSelectSkillCategory?.(group)}
+                          aria-label={`View detailed skills, levels, and proofs for ${group.title}`}
+                          className="group flex h-full w-full flex-col justify-between rounded-2xl p-6 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
                         >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
-                ))}
-              </div>
+                          <div className="w-full">
+                            <div className="mb-3 flex items-center justify-between gap-2">
+                              {getSkillGroupIcon(group.id)}
+                              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#FF014F]">
+                                <span>Level &amp; Proof</span>
+                                <ChevronRight
+                                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                                  strokeWidth={1.7}
+                                />
+                              </span>
+                            </div>
+                            <h4 className="text-base font-bold text-[#1E2125] transition-colors group-hover:text-[#FF014F]">
+                              {group.title}
+                            </h4>
+                            <p className="mt-1.5 text-xs leading-relaxed text-[#64748B]">
+                              {group.subtitle}
+                            </p>
+                            <ul className="mt-4 space-y-2 border-t border-[#DCE1E4] pt-3.5">
+                              {group.items.map((item) => (
+                                <li
+                                  key={item}
+                                  className="flex items-center gap-2.5 font-mono text-xs font-medium text-[#3C3E41]"
+                                >
+                                  {getSkillItemIcon(item)}
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </button>
+                      </TiltCard>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
             </div>
 
             {/* Experience */}
-            <div>
+            <RevealBlock delay={0.05}>
               <div className="flex items-center gap-2.5 text-lg font-bold text-[#1E2125]">
                 <Briefcase className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
                 <h3>Experience</h3>
               </div>
 
               <div className="mt-4 space-y-4">
-                {PROFILE_DATA.experiences.map((exp) => (
-                  <motion.div
-                    key={exp.role}
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.18 }}
-                    className="neu-surface rounded-2xl p-5 sm:p-6"
-                  >
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="text-base font-bold text-[#1E2125]">{exp.role}</h4>
-                      <span className="font-mono text-xs font-medium text-[#FF014F]">
-                        {exp.period}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs font-medium text-[#64748B]">
-                      {exp.organization} · {exp.location}
-                    </p>
-                    <ul className="mt-3 space-y-1.5 text-sm text-[#3C3E41]">
-                      {exp.highlights.map((h, i) => (
-                        <li key={i} className="leading-relaxed">
-                          • {h}
-                        </li>
-                      ))}
-                    </ul>
-                  </motion.div>
+                {PROFILE_DATA.experiences.map((exp, idx) => (
+                  <RevealBlock key={exp.role} delay={idx * 0.06}>
+                    <motion.div
+                      whileHover={{ y: -3, x: 3 }}
+                      transition={{ duration: 0.18 }}
+                      className="neu-surface rounded-2xl p-5 sm:p-6"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h4 className="text-base font-bold text-[#1E2125]">{exp.role}</h4>
+                        <span className="font-mono text-xs font-medium text-[#FF014F]">
+                          {exp.period}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-medium text-[#64748B]">
+                        {exp.organization} · {exp.location}
+                      </p>
+                      <ul className="mt-3 space-y-1.5 text-sm text-[#3C3E41]">
+                        {exp.highlights.map((h, i) => (
+                          <li key={i} className="leading-relaxed">
+                            • {h}
+                          </li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  </RevealBlock>
                 ))}
               </div>
-            </div>
+            </RevealBlock>
 
             {/* Education & Certifications */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -251,17 +291,43 @@ export default function AboutSection() {
                 transition={{ duration: 0.18 }}
                 className="neu-surface rounded-2xl p-5 sm:p-6"
               >
-                <div className="flex items-center gap-2.5 text-sm font-bold text-[#1E2125]">
-                  <Award className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
-                  <h3>Certifications</h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 text-sm font-bold text-[#1E2125]">
+                    <Award className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
+                    <h3>Certifications</h3>
+                  </div>
+                  <span className="text-[11px] font-medium text-[#64748B]">
+                    Certificate &amp; badge proofs
+                  </span>
                 </div>
                 <ul className="mt-3 space-y-2.5 text-xs">
                   {PROFILE_DATA.certifications.map((cert) => (
-                    <li key={cert.title}>
-                      <div className="font-semibold text-[#1E2125]">{cert.title}</div>
-                      <div className="text-[#64748B]">
-                        {cert.issuer} · {cert.date}
-                      </div>
+                    <li key={cert.id}>
+                      <motion.button
+                        type="button"
+                        whileHover={{ x: 2 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() => onSelectCertification?.(cert)}
+                        aria-label={`View certificate and badge proofs for ${cert.title}`}
+                        className="neu-surface-sm group flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-semibold text-[#1E2125] transition-colors group-hover:text-[#FF014F]">
+                            {cert.title}
+                          </div>
+                          <div className="mt-0.5 text-[#64748B]">
+                            {cert.issuer} · {cert.date}
+                          </div>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#FF014F]">
+                          <BadgeCheck className="h-4 w-4" strokeWidth={1.5} />
+                          <span className="hidden sm:inline">2 Proofs</span>
+                          <ChevronRight
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                            strokeWidth={1.6}
+                          />
+                        </span>
+                      </motion.button>
                     </li>
                   ))}
                 </ul>

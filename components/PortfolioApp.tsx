@@ -2,15 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { PROFILE_DATA } from '@/lib/profile-data';
+import { CertificationItem, PROFILE_DATA, SkillCategory } from '@/lib/profile-data';
 import { Division, Project } from '@/lib/types';
 import AboutSection from './AboutSection';
+import CertificationModal from './CertificationModal';
 import ContactSection from './ContactSection';
+import CvViewerModal from './CvViewerModal';
 import DivisionWorkspace from './DivisionWorkspace';
 import LandingPortals from './LandingPortals';
 import Navbar from './Navbar';
 import ProjectDetailModal from './ProjectDetailModal';
 import ProjectManagerModal from './ProjectManagerModal';
+import SkillDetailModal from './SkillDetailModal';
 import AmbientParticlesCanvas from './three/AmbientParticlesCanvas';
 
 interface PortfolioAppProps {
@@ -26,6 +29,11 @@ export default function PortfolioApp({
   const [activeView, setActiveView] = useState<'landing' | Division>(initialView);
   const [activeNav, setActiveNav] = useState<'home' | 'about' | 'contact'>('home');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedCertification, setSelectedCertification] =
+    useState<CertificationItem | null>(null);
+  const [selectedSkillCategory, setSelectedSkillCategory] =
+    useState<SkillCategory | null>(null);
+  const [cvViewerOpen, setCvViewerOpen] = useState(false);
   const [managerOpen, setManagerOpen] = useState(false);
 
   useEffect(() => {
@@ -145,7 +153,11 @@ export default function PortfolioApp({
           </AnimatePresence>
         </div>
 
-        <AboutSection />
+        <AboutSection
+          onSelectCertification={setSelectedCertification}
+          onSelectSkillCategory={setSelectedSkillCategory}
+          onViewCv={() => setCvViewerOpen(true)}
+        />
         <ContactSection />
       </main>
 
@@ -192,6 +204,25 @@ export default function PortfolioApp({
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <CertificationModal
+        key={selectedCertification?.id ?? 'cert-closed'}
+        certification={selectedCertification}
+        onClose={() => setSelectedCertification(null)}
+      />
+
+      <SkillDetailModal
+        key={selectedSkillCategory?.id ?? 'skill-closed'}
+        category={selectedSkillCategory}
+        onClose={() => setSelectedSkillCategory(null)}
+        onNavigateDivision={handleSelectDivision}
+      />
+
+      <CvViewerModal
+        key={cvViewerOpen ? 'cv-open' : 'cv-closed'}
+        isOpen={cvViewerOpen}
+        onClose={() => setCvViewerOpen(false)}
       />
 
       {managerOpen && (

@@ -1,8 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { FolderKanban, Menu, X } from 'lucide-react';
+import { PROFILE_DATA } from '@/lib/profile-data';
 import { Division } from '@/lib/types';
 
 interface NavbarProps {
@@ -53,17 +55,27 @@ export default function Navbar({
         className="h-[2px] w-full origin-left bg-[#FF014F]"
       />
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6 sm:py-3.5">
+        {/* Zone 1: Circular Avatar Logo + Single-line Brand Wordmark */}
         <a
           href="#top"
           onClick={(e) => {
             e.preventDefault();
             handleHome();
           }}
-          className="whitespace-nowrap shrink-0 font-[family-name:var(--font-outfit)] text-base font-semibold tracking-tight text-[#1E2125] transition-colors hover:text-[#FF014F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF014F] sm:text-lg"
+          className="group flex items-center gap-3 whitespace-nowrap shrink-0 font-[family-name:var(--font-outfit)] text-sm font-semibold tracking-tight text-[#1E2125] transition-colors hover:text-[#FF014F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF014F] sm:text-base lg:text-lg"
         >
-          Marc Gabriel Nizeyimana
+          <span className="neu-surface-sm relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white p-0.5 transition-transform duration-200 group-hover:scale-105">
+            <Image
+              src={PROFILE_DATA.photoPath}
+              alt="Marc Gabriel Nizeyimana logo"
+              width={40}
+              height={40}
+              referrerPolicy="no-referrer"
+              className="h-full w-full rounded-full object-cover object-top"
+            />
+          </span>
+          <span>Marc Gabriel Nizeyimana</span>
         </a>
 
         {/* Zone 2: Clean single-line text navigation links with animated active underline */}

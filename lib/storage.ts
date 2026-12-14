@@ -21,17 +21,13 @@ export async function readProjectsFromDisk(): Promise<Project[]> {
     }
     await writeProjectsToDisk(SEED_PROJECTS);
     return SEED_PROJECTS;
-  } catch (error: unknown) {
-    const code = (error as NodeJS.ErrnoException)?.code;
-    if (code === 'ENOENT') {
-      try {
-        await writeProjectsToDisk(SEED_PROJECTS);
-      } catch {
-        // Ignore read-only filesystem edge cases and return seed
-      }
-      return SEED_PROJECTS;
+  } catch {
+    try {
+      await writeProjectsToDisk(SEED_PROJECTS);
+    } catch {
+      // Ignore read-only filesystem edge cases and return seed
     }
-    throw error;
+    return SEED_PROJECTS;
   }
 }
 

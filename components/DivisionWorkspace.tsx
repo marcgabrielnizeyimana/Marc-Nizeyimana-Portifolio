@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,6 +23,7 @@ import {
   getStatusDisplayLabel,
 } from '@/lib/projects-logic';
 import { Division, Project } from '@/lib/types';
+import { KineticCounter, TiltCard } from './motion/InteractiveMotion';
 import ProjectVisualPreview from './ProjectVisualPreview';
 
 interface DivisionWorkspaceProps {
@@ -197,13 +198,13 @@ export default function DivisionWorkspace({
               <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#1E2125]">
-                    {divisionProjects.length}
+                    <KineticCounter value={divisionProjects.length} />
                   </div>
                   <div className="text-[#64748B]">Catalog Entries</div>
                 </div>
                 <div>
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#FF014F]">
-                    {technologies.length}
+                    <KineticCounter value={technologies.length} />
                   </div>
                   <div className="text-[#64748B]">Listed Technologies</div>
                 </div>
@@ -212,13 +213,13 @@ export default function DivisionWorkspace({
               <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
                 <div>
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#FF014F]">
-                    {completedCount}
+                    <KineticCounter value={completedCount} />
                   </div>
                   <div className="text-[#64748B]">Completed Studies</div>
                 </div>
                 <div>
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#1E2125]">
-                    {conceptCount}
+                    <KineticCounter value={conceptCount} />
                   </div>
                   <div className="text-[#64748B]">Concepts / In Progress</div>
                 </div>
@@ -318,71 +319,88 @@ export default function DivisionWorkspace({
           </button>
         </div>
       ) : (
-        <div
+        <motion.div
+          layout
           className={`mt-8 grid grid-cols-1 gap-7 md:grid-cols-2 ${
             filteredProjects.length === 2 || filteredProjects.length === 4
               ? 'lg:grid-cols-2'
               : 'lg:grid-cols-3'
           }`}
         >
-          {filteredProjects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 1, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -6 }}
-              transition={{
-                duration: 0.25,
-                delay: Math.min(index * 0.04, 0.2),
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              data-testid={`project-card-${project.id}`}
-              className="neu-surface group flex flex-col justify-between overflow-hidden rounded-2xl"
-            >
-              <div>
-                <ProjectVisualPreview project={project} className="h-44 w-full" />
-
-                <div className="p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    {getProjectCategoryIcon(project)}
-                    <span className="text-xs text-[#64748B]">
-                      {getStatusDisplayLabel(project)}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 text-xs font-medium text-[#FF014F]">
-                    {project.category}
-                  </div>
-
-                  <h2 className="mt-1.5 text-lg font-bold leading-snug text-[#1E2125]">
-                    {project.title}
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-relaxed text-[#3C3E41]">
-                    {project.shortDescription}
-                  </p>
-                </div>
-              </div>
-
-              <div className="border-t border-[#DCE1E4] px-5 py-4 sm:px-6">
-                <div className="font-mono text-xs text-[#64748B]">
-                  {project.technologies.join(' · ')}
-                </div>
-
-                <motion.button
-                  type="button"
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => onSelectProject(project)}
-                  aria-label={`Explore project ${project.title}`}
-                  className="neu-surface-sm mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                layout
+                initial={{ opacity: 0.9, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.28,
+                  delay: Math.min(index * 0.05, 0.25),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                data-testid={`project-card-${project.id}`}
+                className="h-full"
+              >
+                <TiltCard
+                  maxTilt={3}
+                  hoverY={-6}
+                  className="neu-surface group flex h-full flex-col justify-between overflow-hidden rounded-2xl"
                 >
-                  <span>Explore Project</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-                </motion.button>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+                  <div>
+                    <div className="overflow-hidden">
+                      <div className="transition-transform duration-300 group-hover:scale-[1.03]">
+                        <ProjectVisualPreview project={project} className="h-44 w-full" />
+                      </div>
+                    </div>
+
+                    <div className="p-5 sm:p-6">
+                      <div className="flex items-center justify-between gap-3">
+                        {getProjectCategoryIcon(project)}
+                        <span className="text-xs text-[#64748B]">
+                          {getStatusDisplayLabel(project)}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 text-xs font-medium text-[#FF014F]">
+                        {project.category}
+                      </div>
+
+                      <h2 className="mt-1.5 text-lg font-bold leading-snug text-[#1E2125]">
+                        {project.title}
+                      </h2>
+
+                      <p className="mt-2 text-sm leading-relaxed text-[#3C3E41]">
+                        {project.shortDescription}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-[#DCE1E4] px-5 py-4 sm:px-6">
+                    <div className="font-mono text-xs text-[#64748B]">
+                      {project.technologies.join(' · ')}
+                    </div>
+
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => onSelectProject(project)}
+                      aria-label={`Explore project ${project.title}`}
+                      className="neu-surface-sm mt-4 inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
+                    >
+                      <span>Explore Project</span>
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        strokeWidth={1.6}
+                      />
+                    </motion.button>
+                  </div>
+                </TiltCard>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       )}
     </motion.section>
   );

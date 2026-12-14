@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { PROFILE_DATA } from '@/lib/profile-data';
 import { validateContactInput } from '@/lib/projects-logic';
+import { RevealBlock } from './motion/InteractiveMotion';
 
 interface SubmissionResult {
   emailSent: boolean;
@@ -93,7 +94,7 @@ export default function ContactSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Direct Contact Channels */}
-          <div className="space-y-6 lg:col-span-5">
+          <RevealBlock className="space-y-6 lg:col-span-5">
             <div>
               <p className="text-xs font-medium tracking-wider text-[#FF014F]">Contact</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1E2125] sm:text-4xl">
@@ -175,10 +176,10 @@ export default function ContactSection() {
                 </motion.a>
               </div>
             </div>
-          </div>
+          </RevealBlock>
 
           {/* Contact Form */}
-          <div className="lg:col-span-7">
+          <RevealBlock delay={0.1} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -313,7 +314,7 @@ export default function ContactSection() {
                 </span>
               </div>
             </form>
-          </div>
+          </RevealBlock>
         </div>
       </div>
     </section>
