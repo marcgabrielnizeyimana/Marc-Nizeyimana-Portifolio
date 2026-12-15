@@ -161,3 +161,6 @@ export function KineticCounter({
     </span>
   );
 }
+
+export { default as ScrollAssemble } from './ScrollAssemble';
+export type { AssembleDirection, ScrollAssembleProps } from './ScrollAssemble';

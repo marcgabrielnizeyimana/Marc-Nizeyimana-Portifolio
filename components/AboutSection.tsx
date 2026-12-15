@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { CertificationItem, PROFILE_DATA, SkillCategory } from '@/lib/profile-data';
 import AboutResumeVisual3D from './AboutResumeVisual3D';
-import { RevealBlock, TiltCard } from './motion/InteractiveMotion';
+import { ScrollAssemble, TiltCard } from './motion/InteractiveMotion';
 import { getSkillGroupIcon, getSkillItemIcon } from './SkillIcons';
 
 interface AboutSectionProps {
@@ -38,68 +38,64 @@ export default function AboutSection({
   return (
     <section
       id="about"
-      className="relative z-10 border-t border-[#DCE1E4] bg-[#ECF0F3] py-20"
+      className="relative z-10 overflow-x-hidden border-t border-[#DCE1E4] bg-[#ECF0F3] py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           {/* Portrait & Academic Summary Column (Neumorphic Pedestal) */}
-          <motion.div
-            initial={{ opacity: 1, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.35 }}
-            className="lg:col-span-4"
-          >
-            <div className="neu-surface overflow-hidden rounded-2xl p-5">
-              <AboutResumeVisual3D />
+          <div className="lg:col-span-4">
+            <ScrollAssemble direction="left" distance={120} delay={0}>
+              <div className="neu-surface overflow-hidden rounded-2xl p-5">
+                <AboutResumeVisual3D />
 
-              <div className="mt-5 space-y-2 border-t border-[#DCE1E4] pt-4">
-                <h3 className="text-base font-bold text-[#1E2125]">
-                  {PROFILE_DATA.fullName}
-                </h3>
-                <p className="text-xs font-medium text-[#64748B]">
-                  Management Information Systems · Maputo
-                </p>
+                <div className="mt-5 space-y-2 border-t border-[#DCE1E4] pt-4">
+                  <h3 className="text-base font-bold text-[#1E2125]">
+                    {PROFILE_DATA.fullName}
+                  </h3>
+                  <p className="text-xs font-medium text-[#64748B]">
+                    Management Information Systems · Maputo
+                  </p>
 
-                <div className="flex items-center gap-2 pt-1 text-xs text-[#3C3E41]">
-                  <Languages className="h-4 w-4 text-[#FF014F]" strokeWidth={1.5} />
-                  <span>
-                    {PROFILE_DATA.languages
-                      .map((l) => `${l.language} (${l.level})`)
-                      .join(' · ')}
-                  </span>
-                </div>
+                  <div className="flex items-center gap-2 pt-1 text-xs text-[#3C3E41]">
+                    <Languages className="h-4 w-4 text-[#FF014F]" strokeWidth={1.5} />
+                    <span>
+                      {PROFILE_DATA.languages
+                        .map((l) => `${l.language} (${l.level})`)
+                        .join(' · ')}
+                    </span>
+                  </div>
 
-                <div className="mt-3 grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
-                  <motion.button
-                    type="button"
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => onViewCv?.()}
-                    className="neu-button-rose inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
-                  >
-                    <Eye className="h-4 w-4" strokeWidth={1.6} />
-                    <span>See CV</span>
-                  </motion.button>
+                  <div className="mt-3 grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-2">
+                    <motion.button
+                      type="button"
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => onViewCv?.()}
+                      className="neu-button-rose inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
+                    >
+                      <Eye className="h-4 w-4" strokeWidth={1.6} />
+                      <span>See CV</span>
+                    </motion.button>
 
-                  <motion.a
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    href={PROFILE_DATA.cvPdfPath}
-                    download="Marc_Gabriel_Nizeyimana_CV.pdf"
-                    className="neu-surface-sm inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
-                  >
-                    <FileText className="h-4 w-4" strokeWidth={1.5} />
-                    <span>Download CV (PDF)</span>
-                  </motion.a>
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      href={PROFILE_DATA.cvPdfPath}
+                      download="Marc_Gabriel_Nizeyimana_CV.pdf"
+                      className="neu-surface-sm inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"
+                    >
+                      <FileText className="h-4 w-4" strokeWidth={1.5} />
+                      <span>Download CV (PDF)</span>
+                    </motion.a>
+                  </div>
                 </div>
               </div>
-            </div>
-          </motion.div>
+            </ScrollAssemble>
+          </div>
 
           {/* Background, Experience, Skills & Certifications Column */}
           <div className="space-y-10 lg:col-span-8">
-            <RevealBlock>
+            <ScrollAssemble direction="top" distance={70} delay={0.05}>
               <p className="text-xs font-medium tracking-wider text-[#FF014F]">
                 Features &amp; Background
               </p>
@@ -109,18 +105,19 @@ export default function AboutSection({
               <p className="mt-4 text-base leading-relaxed text-[#3C3E41]">
                 {PROFILE_DATA.aboutSummary}
               </p>
-            </RevealBlock>
+            </ScrollAssemble>
 
             {/* Interactive Skill Categories */}
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <h3 className="text-lg font-bold text-[#1E2125]">Technical Skills</h3>
+              <ScrollAssemble direction="right" distance={80} delay={0.08}>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <h3 className="text-lg font-bold text-[#1E2125]">Technical Skills</h3>
 
-                <div
-                  role="group"
-                  aria-label="Filter skill categories"
-                  className="neu-surface-sm flex flex-wrap gap-1.5 rounded-xl p-1.5"
-                >
+                  <div
+                    role="group"
+                    aria-label="Filter skill categories"
+                    className="neu-surface-sm flex flex-wrap gap-1.5 rounded-xl p-1.5"
+                  >
                   <button
                     type="button"
                     onClick={() => setActiveSkillTab('all')}
@@ -163,27 +160,50 @@ export default function AboutSection({
                     );
                   })}
                 </div>
-              </div>
+                </div>
+              </ScrollAssemble>
 
               <motion.div
                 layout
                 className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
               >
                 <AnimatePresence mode="popLayout">
-                  {visibleSkillGroups.map((group, idx) => (
-                    <motion.div
-                      key={group.id}
-                      layout
-                      initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.24, delay: idx * 0.04 }}
-                    >
-                      <TiltCard
-                        maxTilt={3}
-                        hoverY={-5}
-                        className="neu-surface h-full rounded-2xl"
+                  {visibleSkillGroups.map((group) => {
+                    const cardScrollProps =
+                      group.id === 'web-development'
+                        ? {
+                            direction: 'bottom-left' as const,
+                            xOffset: -60,
+                            yOffset: 80,
+                            delay: 0,
+                          }
+                        : group.id === 'data-analytics'
+                          ? {
+                              direction: 'bottom' as const,
+                              distance: 100,
+                              delay: 0.08,
+                            }
+                          : {
+                              direction: 'bottom-right' as const,
+                              xOffset: 60,
+                              yOffset: 80,
+                              delay: 0.16,
+                            };
+
+                    return (
+                      <motion.div
+                        key={group.id}
+                        layout
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className="h-full"
                       >
+                        <ScrollAssemble {...cardScrollProps} className="h-full">
+                          <TiltCard
+                            maxTilt={3}
+                            hoverY={-5}
+                            className="neu-surface h-full rounded-2xl"
+                          >
                         <button
                           type="button"
                           onClick={() => onSelectSkillCategory?.(group)}
@@ -221,22 +241,31 @@ export default function AboutSection({
                           </div>
                         </button>
                       </TiltCard>
+                    </ScrollAssemble>
                     </motion.div>
-                  ))}
+                    );
+                  })}
                 </AnimatePresence>
               </motion.div>
             </div>
 
             {/* Experience */}
-            <RevealBlock delay={0.05}>
-              <div className="flex items-center gap-2.5 text-lg font-bold text-[#1E2125]">
-                <Briefcase className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
-                <h3>Experience</h3>
-              </div>
+            <div>
+              <ScrollAssemble direction="top" distance={50} delay={0}>
+                <div className="flex items-center gap-2.5 text-lg font-bold text-[#1E2125]">
+                  <Briefcase className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
+                  <h3>Experience</h3>
+                </div>
+              </ScrollAssemble>
 
               <div className="mt-4 space-y-4">
                 {PROFILE_DATA.experiences.map((exp, idx) => (
-                  <RevealBlock key={exp.role} delay={idx * 0.06}>
+                  <ScrollAssemble
+                    key={exp.role}
+                    direction={idx % 2 === 0 ? 'left' : 'right'}
+                    distance={120}
+                    delay={idx * 0.08}
+                  >
                     <motion.div
                       whileHover={{ y: -3, x: 3 }}
                       transition={{ duration: 0.18 }}
@@ -259,38 +288,53 @@ export default function AboutSection({
                         ))}
                       </ul>
                     </motion.div>
-                  </RevealBlock>
+                  </ScrollAssemble>
                 ))}
               </div>
-            </RevealBlock>
+            </div>
 
             {/* Education & Certifications */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.18 }}
-                className="neu-surface rounded-2xl p-5 sm:p-6"
+              <ScrollAssemble
+                direction="left"
+                xOffset={-100}
+                yOffset={40}
+                delay={0}
+                className="h-full"
               >
-                <div className="flex items-center gap-2.5 text-sm font-bold text-[#1E2125]">
-                  <GraduationCap className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
-                  <h3>Education</h3>
-                </div>
-                <p className="mt-3 text-sm font-semibold text-[#1E2125]">
-                  {PROFILE_DATA.education.degree}
-                </p>
-                <p className="mt-1 text-xs text-[#64748B]">
-                  {PROFILE_DATA.education.institution} · {PROFILE_DATA.education.period}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-[#3C3E41]">
-                  Coursework: {PROFILE_DATA.education.coursework.join(', ')}
-                </p>
-              </motion.div>
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.18 }}
+                  className="neu-surface h-full rounded-2xl p-5 sm:p-6"
+                >
+                  <div className="flex items-center gap-2.5 text-sm font-bold text-[#1E2125]">
+                    <GraduationCap className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
+                    <h3>Education</h3>
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-[#1E2125]">
+                    {PROFILE_DATA.education.degree}
+                  </p>
+                  <p className="mt-1 text-xs text-[#64748B]">
+                    {PROFILE_DATA.education.institution} · {PROFILE_DATA.education.period}
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-[#3C3E41]">
+                    Coursework: {PROFILE_DATA.education.coursework.join(', ')}
+                  </p>
+                </motion.div>
+              </ScrollAssemble>
 
-              <motion.div
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.18 }}
-                className="neu-surface rounded-2xl p-5 sm:p-6"
+              <ScrollAssemble
+                direction="right"
+                xOffset={100}
+                yOffset={40}
+                delay={0.08}
+                className="h-full"
               >
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.18 }}
+                  className="neu-surface h-full rounded-2xl p-5 sm:p-6"
+                >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 text-sm font-bold text-[#1E2125]">
                     <Award className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
@@ -332,6 +376,7 @@ export default function AboutSection({
                   ))}
                 </ul>
               </motion.div>
+              </ScrollAssemble>
             </div>
           </div>
         </div>

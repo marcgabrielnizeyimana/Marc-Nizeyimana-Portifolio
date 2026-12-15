@@ -115,7 +115,7 @@ export default function PortfolioApp({
         onOpenManager={() => setManagerOpen(true)}
       />
 
-      <main className="relative z-10">
+      <main className="relative z-10 overflow-x-hidden">
         <div className="relative">
           <AnimatePresence mode="popLayout" initial={false}>
             {activeView === 'landing' ? (

@@ -6,6 +6,7 @@ import { motion, useScroll, useSpring } from 'motion/react';
 import { FolderKanban, Menu, X } from 'lucide-react';
 import { PROFILE_DATA } from '@/lib/profile-data';
 import { Division } from '@/lib/types';
+import { ScrollAssemble } from './motion/InteractiveMotion';
 
 interface NavbarProps {
   activeDivision: Division | 'landing';
@@ -47,7 +48,7 @@ export default function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DCE1E4] bg-[#ECF0F3]/95">
+    <header className="sticky top-0 z-40 overflow-x-hidden border-b border-[#DCE1E4] bg-[#ECF0F3]/95">
       {/* Scroll progress indicator */}
       <motion.div
         aria-hidden="true"
@@ -55,7 +56,8 @@ export default function Navbar({
         className="h-[2px] w-full origin-left bg-[#FF014F]"
       />
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6 sm:py-3.5">
+      <ScrollAssemble direction="top" distance={60}>
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6 sm:py-3.5">
         {/* Zone 1: Circular Avatar Logo + Single-line Brand Wordmark */}
         <a
           href="#top"
@@ -142,7 +144,8 @@ export default function Navbar({
             )}
           </button>
         </div>
-      </div>
+        </div>
+      </ScrollAssemble>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (

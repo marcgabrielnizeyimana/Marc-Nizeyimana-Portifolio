@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { PROFILE_DATA } from '@/lib/profile-data';
 import { validateContactInput } from '@/lib/projects-logic';
-import { RevealBlock } from './motion/InteractiveMotion';
+import { ScrollAssemble } from './motion/InteractiveMotion';
 
 interface SubmissionResult {
   emailSent: boolean;
@@ -89,13 +89,13 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 border-t border-[#DCE1E4] bg-[#ECF0F3] py-20"
+      className="relative z-10 overflow-x-hidden border-t border-[#DCE1E4] bg-[#ECF0F3] py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Direct Contact Channels */}
-          <RevealBlock className="space-y-6 lg:col-span-5">
-            <div>
+          <div className="space-y-6 lg:col-span-5">
+            <ScrollAssemble direction="top" distance={60} delay={0}>
               <p className="text-xs font-medium tracking-wider text-[#FF014F]">Contact</p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1E2125] sm:text-4xl">
                 Contact With Me
@@ -104,82 +104,89 @@ export default function ContactSection() {
                 Available for remote Data Analyst roles, Web Development engagements, and
                 technical collaborations.
               </p>
-            </div>
+            </ScrollAssemble>
 
             <div className="space-y-4">
               {/* Email Card */}
-              <div className="neu-surface rounded-2xl p-5">
-                <div className="text-xs font-medium text-[#64748B]">Email</div>
-                <div className="mt-1 break-all font-mono text-sm font-medium text-[#1E2125]">
-                  {PROFILE_DATA.contact.email}
+              <ScrollAssemble direction="left" distance={100} delay={0.04}>
+                <div className="neu-surface rounded-2xl p-5">
+                  <div className="text-xs font-medium text-[#64748B]">Email</div>
+                  <div className="mt-1 break-all font-mono text-sm font-medium text-[#1E2125]">
+                    {PROFILE_DATA.contact.email}
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <motion.a
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      href={`mailto:${PROFILE_DATA.contact.email}`}
+                      className="neu-button-rose inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
+                    >
+                      <Mail className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      <span>Send Email</span>
+                    </motion.a>
+                    <motion.button
+                      whileHover={{ y: -2 }}
+                      whileTap={{ scale: 0.98 }}
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="neu-surface-sm inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium text-[#1E2125] hover:text-[#FF014F]"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5 text-[#FF014F]" strokeWidth={1.6} />
+                          <span>Copy Address</span>
+                        </>
+                      )}
+                    </motion.button>
+                  </div>
                 </div>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <motion.a
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    href={`mailto:${PROFILE_DATA.contact.email}`}
-                    className="neu-button-rose inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold text-white"
-                  >
-                    <Mail className="h-3.5 w-3.5" strokeWidth={1.6} />
-                    <span>Send Email</span>
-                  </motion.a>
-                  <motion.button
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="neu-surface-sm inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium text-[#1E2125] hover:text-[#FF014F]"
-                  >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5 text-[#FF014F]" strokeWidth={1.6} />
-                        <span>Copy Address</span>
-                      </>
-                    )}
-                  </motion.button>
-                </div>
-              </div>
+              </ScrollAssemble>
 
               {/* LinkedIn & GitHub Links */}
               <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  href={PROFILE_DATA.contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="neu-surface flex min-h-[56px] items-center justify-between rounded-xl px-5 py-3 text-sm font-semibold text-[#1E2125] transition-colors hover:text-[#FF014F]"
-                >
-                  <span className="flex items-center gap-3">
-                    <Linkedin className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
-                    <span>LinkedIn Profile</span>
-                  </span>
-                  <ExternalLink className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
-                </motion.a>
+                <ScrollAssemble direction="left" distance={100} delay={0.1}>
+                  <motion.a
+                    whileHover={{ y: -3 }}
+                    href={PROFILE_DATA.contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neu-surface flex min-h-[56px] items-center justify-between rounded-xl px-5 py-3 text-sm font-semibold text-[#1E2125] transition-colors hover:text-[#FF014F]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Linkedin className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
+                      <span>LinkedIn Profile</span>
+                    </span>
+                    <ExternalLink className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
+                  </motion.a>
+                </ScrollAssemble>
 
-                <motion.a
-                  whileHover={{ y: -3 }}
-                  href={PROFILE_DATA.contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="neu-surface flex min-h-[56px] items-center justify-between rounded-xl px-5 py-3 text-sm font-semibold text-[#1E2125] transition-colors hover:text-[#FF014F]"
-                >
-                  <span className="flex items-center gap-3">
-                    <Github className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
-                    <span>GitHub Profile</span>
-                  </span>
-                  <ExternalLink className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
-                </motion.a>
+                <ScrollAssemble direction="left" distance={100} delay={0.16}>
+                  <motion.a
+                    whileHover={{ y: -3 }}
+                    href={PROFILE_DATA.contact.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="neu-surface flex min-h-[56px] items-center justify-between rounded-xl px-5 py-3 text-sm font-semibold text-[#1E2125] transition-colors hover:text-[#FF014F]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Github className="h-5 w-5 text-[#FF014F]" strokeWidth={1.45} />
+                      <span>GitHub Profile</span>
+                    </span>
+                    <ExternalLink className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
+                  </motion.a>
+                </ScrollAssemble>
               </div>
             </div>
-          </RevealBlock>
+          </div>
 
           {/* Contact Form */}
-          <RevealBlock delay={0.1} className="lg:col-span-7">
+          <div className="lg:col-span-7">
+            <ScrollAssemble direction="right" distance={120} delay={0.08}>
             <form
               onSubmit={handleSubmit}
               noValidate
@@ -314,7 +321,8 @@ export default function ContactSection() {
                 </span>
               </div>
             </form>
-          </RevealBlock>
+            </ScrollAssemble>
+          </div>
         </div>
       </div>
     </section>
