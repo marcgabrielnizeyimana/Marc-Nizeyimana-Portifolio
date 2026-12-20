@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CertificationItem, PROFILE_DATA, SkillCategory } from '@/lib/profile-data';
-import { Division, Project } from '@/lib/types';
+import { findProjectByHash } from '@/lib/projects-logic';
+import { Division, Project, ProjectAssetAvailabilityMap } from '@/lib/types';
 import AboutSection from './AboutSection';
 import CertificationModal from './CertificationModal';
 import ContactSection from './ContactSection';
@@ -19,11 +20,13 @@ import AmbientParticlesCanvas from './three/AmbientParticlesCanvas';
 interface PortfolioAppProps {
   initialProjects: Project[];
   initialView?: 'landing' | Division;
+  assetAvailability?: ProjectAssetAvailabilityMap;
 }
 
 export default function PortfolioApp({
   initialProjects,
   initialView = 'landing',
+  assetAvailability = {},
 }: PortfolioAppProps) {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [activeView, setActiveView] = useState<'landing' | Division>(initialView);
@@ -35,6 +38,21 @@ export default function PortfolioApp({
     useState<SkillCategory | null>(null);
   const [cvViewerOpen, setCvViewerOpen] = useState(false);
   const [managerOpen, setManagerOpen] = useState(false);
+
+  // Sync modal & division from URL #project-id hash (deep-linking support)
+  useEffect(() => {
+    const syncFromHash = () => {
+      const matched = findProjectByHash(projects, window.location.hash);
+      if (matched) {
+        setActiveView(matched.division);
+        setSelectedProject(matched);
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, [projects]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -64,6 +82,25 @@ export default function PortfolioApp({
       url.searchParams.set('division', nextView);
     }
     window.history.replaceState({}, '', url.toString());
+  }, []);
+
+  const handleSelectProject = useCallback((project: Project) => {
+    setSelectedProject(project);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      url.searchParams.set('division', project.division);
+      url.hash = project.id;
+      window.history.replaceState({}, '', url.toString());
+    }
+  }, []);
+
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const url = new URL(window.location.href);
+      url.hash = '';
+      window.history.replaceState({}, '', url.toString());
+    }
   }, []);
 
   const handleSelectDivision = useCallback(
@@ -145,7 +182,7 @@ export default function PortfolioApp({
                   projects={projects}
                   onBackToLanding={handleGoHome}
                   onSwitchDivision={handleSelectDivision}
-                  onSelectProject={setSelectedProject}
+                  onSelectProject={handleSelectProject}
                   onOpenManagerForDivision={() => setManagerOpen(true)}
                 />
               </motion.div>
@@ -202,8 +239,14 @@ export default function PortfolioApp({
       </footer>
 
       <ProjectDetailModal
+        key={selectedProject?.id ?? 'project-closed'}
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        divisionProjects={projects}
+        assetAvailability={
+          selectedProject ? assetAvailability[selectedProject.id] : undefined
+        }
+        onSelectProject={handleSelectProject}
+        onClose={handleCloseProject}
       />
 
       <CertificationModal

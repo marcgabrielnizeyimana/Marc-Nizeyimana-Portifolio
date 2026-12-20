@@ -1,23 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { DATA_ANALYTICS_PROJECTS, PROJECT3_PUBLIC_ACCESS } from './data-projects';
 import { SEED_PROJECTS } from './projects-seed';
 import {
   buildMailtoHref,
   extractUniqueTechnologies,
   filterProjects,
+  findProjectByHash,
+  getAdjacentProject,
   getStatusDisplayLabel,
+  getVisibleModalTabs,
   parseListInput,
   sanitizeExternalUrl,
   validateContactInput,
   validateProjectInput,
 } from './projects-logic';
 
-test('filterProjects separates Web Development and Data Analytics divisions cleanly', () => {
+test('filterProjects separates Web Development and the exact 3 Data Analytics projects in order', () => {
   const webProjects = filterProjects(SEED_PROJECTS, { division: 'web' });
   const dataProjects = filterProjects(SEED_PROJECTS, { division: 'data' });
 
   assert.equal(webProjects.length, 4);
-  assert.equal(dataProjects.length, 5);
+  assert.equal(dataProjects.length, 3);
+  assert.deepEqual(
+    dataProjects.map((p) => p.id),
+    [
+      'data-cleaning-case-study',
+      'mozambique-digital-economy',
+      'integrated-market-study',
+    ]
+  );
   assert.ok(webProjects.every((p) => p.division === 'web'));
   assert.ok(dataProjects.every((p) => p.division === 'data'));
 });
@@ -30,23 +42,84 @@ test('filterProjects filters by technology and search query case-insensitively',
   assert.equal(wordpressProjects.length, 1);
   assert.equal(wordpressProjects[0].id, 'web-sig-operational-management');
 
-  const churnProjects = filterProjects(SEED_PROJECTS, {
+  const cleaningProjects = filterProjects(SEED_PROJECTS, {
     division: 'data',
-    query: 'retention',
+    query: 'answer key',
   });
-  assert.equal(churnProjects.length, 1);
-  assert.equal(churnProjects[0].id, 'data-customer-churn-analysis');
+  assert.equal(cleaningProjects.length, 1);
+  assert.equal(cleaningProjects[0].id, 'data-cleaning-case-study');
+
+  const marketStudyProjects = filterProjects(SEED_PROJECTS, {
+    division: 'data',
+    query: 'graphic design',
+  });
+  assert.equal(marketStudyProjects.length, 1);
+  assert.equal(marketStudyProjects[0].id, 'integrated-market-study');
 });
 
 test('extractUniqueTechnologies deduplicates technologies per division', () => {
   const webTech = extractUniqueTechnologies(SEED_PROJECTS, 'web');
   assert.ok(webTech.includes('HTML'));
   assert.ok(webTech.includes('WordPress'));
-  assert.ok(!webTech.includes('Power BI'));
+  assert.ok(!webTech.includes('SQLite'));
+
+  const dataTech = extractUniqueTechnologies(SEED_PROJECTS, 'data');
+  assert.ok(dataTech.includes('SQLite'));
+  assert.ok(dataTech.includes('Report Design'));
+});
+
+test('hash lookup, adjacent project cycling, and Project 3 confidentiality rules behave correctly', () => {
+  assert.equal(PROJECT3_PUBLIC_ACCESS, false);
+
+  const byHash = findProjectByHash(DATA_ANALYTICS_PROJECTS, '#mozambique-digital-economy');
+  assert.equal(byHash?.id, 'mozambique-digital-economy');
+
+  const next = getAdjacentProject(DATA_ANALYTICS_PROJECTS, 'integrated-market-study', 'next');
+  assert.equal(next?.id, 'data-cleaning-case-study');
+
+  const prev = getAdjacentProject(DATA_ANALYTICS_PROJECTS, 'data-cleaning-case-study', 'prev');
+  assert.equal(prev?.id, 'integrated-market-study');
+
+  const project1 = DATA_ANALYTICS_PROJECTS[0];
+  const project3 = DATA_ANALYTICS_PROJECTS[2];
+
+  assert.deepEqual(
+    getVisibleModalTabs(project1, {
+      reportPdf: true,
+      reportDocx: true,
+      workbookXlsx: true,
+      presentationPdf: false,
+      readmeHtml: false,
+      coverImage: false,
+      availableCharts: {},
+    }),
+    ['report', 'charts', 'readme']
+  );
+
+  assert.deepEqual(
+    getVisibleModalTabs(project1, {
+      reportPdf: true,
+      reportDocx: true,
+      workbookXlsx: true,
+      presentationPdf: true,
+      readmeHtml: true,
+      coverImage: false,
+      availableCharts: {},
+    }),
+    ['report', 'charts', 'presentation', 'readme']
+  );
+
+  // Project 3 restricted mode hides all deliverable/chart/presentation/README tabs
+  assert.deepEqual(getVisibleModalTabs(project3, undefined, false), []);
+  // Project 3 public mode only enables report + charts (never presentation or readme)
+  assert.deepEqual(getVisibleModalTabs(project3, undefined, true), ['report', 'charts']);
 });
 
 test('sanitizeExternalUrl accepts https and local paths, rejects javascript: XSS', () => {
-  assert.equal(sanitizeExternalUrl('https://github.com/marcgabrielnizeyimana'), 'https://github.com/marcgabrielnizeyimana');
+  assert.equal(
+    sanitizeExternalUrl('https://github.com/marcgabrielnizeyimana'),
+    'https://github.com/marcgabrielnizeyimana'
+  );
   assert.equal(sanitizeExternalUrl('/uploads/demo.png'), '/uploads/demo.png');
   assert.equal(sanitizeExternalUrl('javascript:alert(1)'), undefined);
   assert.equal(sanitizeExternalUrl('not-a-url'), undefined);
@@ -111,4 +184,5 @@ test('parseListInput, buildMailtoHref, and getStatusDisplayLabel work as expecte
   );
   assert.ok(mailto.startsWith('mailto:marcgabrielnizeyimana@gmail.com?subject=Hello'));
   assert.equal(getStatusDisplayLabel(SEED_PROJECTS[0]), 'Editable Sample · Coming soon');
+  assert.equal(getStatusDisplayLabel(DATA_ANALYTICS_PROJECTS[2]), 'Client Deliverable');
 });

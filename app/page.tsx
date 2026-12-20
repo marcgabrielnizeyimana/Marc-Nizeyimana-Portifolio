@@ -1,4 +1,5 @@
 import PortfolioApp from '@/components/PortfolioApp';
+import { getDataProjectAssetAvailability } from '@/lib/asset-availability';
 import { readProjectsFromDisk } from '@/lib/storage';
 
 export const dynamic = 'force-dynamic';
@@ -16,5 +17,13 @@ export default async function HomePage({
         ? 'web'
         : 'landing';
   const initialProjects = await readProjectsFromDisk();
-  return <PortfolioApp initialProjects={initialProjects} initialView={initialView} />;
+  const assetAvailability = getDataProjectAssetAvailability();
+
+  return (
+    <PortfolioApp
+      initialProjects={initialProjects}
+      initialView={initialView}
+      assetAvailability={assetAvailability}
+    />
+  );
 }

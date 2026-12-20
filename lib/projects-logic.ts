@@ -1,4 +1,11 @@
-import { ContactFormInput, Division, Project, ProjectInput, ProjectStatus } from './types';
+import {
+  ContactFormInput,
+  Division,
+  Project,
+  ProjectAssetAvailability,
+  ProjectInput,
+  ProjectStatus,
+} from './types';
 
 export const ALLOWED_STATUSES: ProjectStatus[] = [
   'Editable Sample',
@@ -6,8 +13,11 @@ export const ALLOWED_STATUSES: ProjectStatus[] = [
   'In Development',
   'In Progress',
   'Completed Case Study',
+  'Client Deliverable',
   'Live',
 ];
+
+export type ModalTabId = 'report' | 'charts' | 'presentation' | 'readme';
 
 export function filterProjects(
   projects: Project[],
@@ -37,6 +47,8 @@ export function filterProjects(
       const haystack = [
         project.title,
         project.category,
+        project.cardLabel || '',
+        project.roleBadge || '',
         project.shortDescription,
         project.overview,
         project.status,
@@ -108,6 +120,52 @@ export function slugifyProjectId(title: string, timestamp = Date.now()): string 
     .replace(/^-+|-+$/g, '')
     .slice(0, 40);
   return `${base || 'project'}-${timestamp.toString(36)}`;
+}
+
+export function findProjectByHash(
+  projects: Project[],
+  rawHash: string
+): Project | null {
+  const slug = rawHash.replace(/^#/, '').trim().toLowerCase();
+  if (!slug) return null;
+  return projects.find((p) => p.id.toLowerCase() === slug) ?? null;
+}
+
+export function getAdjacentProject(
+  projects: Project[],
+  currentProjectId: string,
+  direction: 'prev' | 'next'
+): Project | null {
+  if (projects.length <= 1) return null;
+  const idx = projects.findIndex((p) => p.id === currentProjectId);
+  if (idx === -1) return projects[0] ?? null;
+  const nextIdx =
+    direction === 'next'
+      ? (idx + 1) % projects.length
+      : (idx - 1 + projects.length) % projects.length;
+  return projects[nextIdx] ?? null;
+}
+
+export function getVisibleModalTabs(
+  project: Project,
+  availability?: ProjectAssetAvailability,
+  project3PublicAccess = false
+): ModalTabId[] {
+  if (project.division !== 'data') return [];
+
+  if (project.isClientDeliverable) {
+    if (!project3PublicAccess) {
+      return [];
+    }
+    return ['report', 'charts'];
+  }
+
+  const tabs: ModalTabId[] = ['report', 'charts'];
+  if (availability?.presentationPdf) {
+    tabs.push('presentation');
+  }
+  tabs.push('readme');
+  return tabs;
 }
 
 export function validateProjectInput(input: Partial<ProjectInput>): {
@@ -190,7 +248,11 @@ export function buildMailtoHref(input: ContactFormInput, recipient: string): str
 
 export function getStatusDisplayLabel(project: Project): string {
   if (!project.projectUrl && !project.githubUrl) {
-    if (project.status === 'Live' || project.status === 'Completed Case Study') {
+    if (
+      project.status === 'Live' ||
+      project.status === 'Completed Case Study' ||
+      project.status === 'Client Deliverable'
+    ) {
       return project.status;
     }
     return `${project.status} · Coming soon`;
