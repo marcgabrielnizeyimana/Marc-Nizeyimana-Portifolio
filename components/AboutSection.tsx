@@ -45,11 +45,27 @@ export default function AboutSection({
           {/* Portrait & Academic Summary Column (Neumorphic Pedestal) */}
           <div className="lg:col-span-4">
             <ScrollAssemble direction="left" distance={120} delay={0}>
-              <div className="neu-surface overflow-hidden rounded-2xl p-5">
-                <AboutResumeVisual3D />
+              <div
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('button, a')) return;
+                  onViewCv?.();
+                }}
+                className="neu-surface group cursor-pointer overflow-hidden rounded-2xl p-5 transition-shadow hover:shadow-lg"
+              >
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onViewCv?.();
+                  }}
+                  aria-label="Open CV preview"
+                  className="block w-full cursor-pointer rounded-xl text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
+                >
+                  <AboutResumeVisual3D />
+                </button>
 
                 <div className="mt-5 space-y-2 border-t border-[#DCE1E4] pt-4">
-                  <h3 className="text-base font-bold text-[#1E2125]">
+                  <h3 className="text-base font-bold text-[#1E2125] transition-colors group-hover:text-[#FF014F]">
                     {PROFILE_DATA.fullName}
                   </h3>
                   <p className="text-xs font-medium text-[#64748B]">
@@ -70,7 +86,10 @@ export default function AboutSection({
                       type="button"
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={() => onViewCv?.()}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onViewCv?.();
+                      }}
                       className="neu-button-rose inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F]"
                     >
                       <Eye className="h-4 w-4" strokeWidth={1.6} />
@@ -80,6 +99,7 @@ export default function AboutSection({
                     <motion.a
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
+                      onClick={(e) => e.stopPropagation()}
                       href={PROFILE_DATA.cvPdfPath}
                       download="Marc_Gabriel_Nizeyimana_CV.pdf"
                       className="neu-surface-sm inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold text-[#FF014F] transition-colors hover:bg-[#FF014F] hover:text-white"

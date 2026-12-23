@@ -14,12 +14,12 @@ interface CvViewerModalProps {
 const CV_PAGES = [
   {
     page: 1,
-    src: '/assets/cv/cv-page-1.png',
+    src: '/assets/cv/cv-v2-page-1.png',
     alt: 'Marc Gabriel Nizeyimana CV — Page 1 of 2',
   },
   {
     page: 2,
-    src: '/assets/cv/cv-page-2.png',
+    src: '/assets/cv/cv-v2-page-2.png',
     alt: 'Marc Gabriel Nizeyimana CV — Page 2 of 2',
   },
 ];
@@ -122,7 +122,7 @@ export default function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
                 {PROFILE_DATA.fullName} — CV
               </h2>
               <p className="mt-1 text-sm text-[#64748B]">
-                Data Analyst · Data Quality · 2 Pages (PDF Preview)
+                Data Analyst · Web Developer · IT Support · 2 Pages (PDF Preview)
               </p>
             </div>
 
@@ -173,7 +173,7 @@ export default function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
               <div key={p.page} className="neu-surface rounded-2xl p-3 sm:p-5">
                 <div className="mb-2.5 flex items-center justify-between text-xs font-medium text-[#64748B]">
                   <span>Page {p.page} of 2</span>
-                  <span className="font-mono">Marc_Gabriel_Nizeyimana.pdf</span>
+                  <span className="font-mono">Marc_Gabriel_Nizeyimana_CV.pdf</span>
                 </div>
                 <div className="neu-inset overflow-hidden rounded-xl bg-white p-1.5 sm:p-2">
                   <div className="relative aspect-[850/1100] w-full overflow-hidden rounded-lg bg-white">

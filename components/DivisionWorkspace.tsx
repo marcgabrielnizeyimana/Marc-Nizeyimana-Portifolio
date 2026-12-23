@@ -15,6 +15,7 @@ import {
   Layers,
   Search,
   Terminal,
+  UtensilsCrossed,
 } from 'lucide-react';
 import {
   extractUniqueTechnologies,
@@ -38,6 +39,8 @@ function getProjectCategoryIcon(project: Project) {
   switch (project.visualTheme) {
     case 'sig-ops':
       return <Layers className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
+    case 'midnight-annies':
+      return <UtensilsCrossed className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
     case 'sig-auto':
       return <Globe className="h-6 w-6 text-[#FF014F]" strokeWidth={1.35} />;
     case 'portfolio-dev':
@@ -174,7 +177,7 @@ export default function DivisionWorkspace({
 
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#3C3E41] sm:text-base">
             {isWeb
-              ? 'Corporate web platforms, automotive service interfaces, and front-end architectures built with semantic markup, responsive layouts, and maintainable code. Initial entries below are editable sample projects ready for live links as work is published.'
+              ? 'Two websites I designed and built for real clients: a seven-page corporate site for a Mozambican operations-management company, and a restaurant, bar and live-music site for a venue in Manitoba, Canada. Each case study shows the problem, the structure, the design decisions and what I built.'
               : 'Reproducible SQL and Excel data-cleaning work, cross-checked World Bank time-series analysis, and client market research report design.'}
           </p>
         </div>
@@ -189,11 +192,13 @@ export default function DivisionWorkspace({
                 ) : (
                   <BarChart3 className="h-4 w-4 text-[#FF014F]" strokeWidth={1.5} />
                 )}
-                <span>{isWeb ? 'Core Web Stack' : 'Data Analytics Projects'}</span>
+                <span>{isWeb ? 'Client Websites' : 'Data Analytics Projects'}</span>
               </span>
-              <span className="font-mono tabular-nums text-[#475569]">
-                {divisionProjects.length} Total
-              </span>
+              {!isWeb && (
+                <span className="font-mono tabular-nums text-[#475569]">
+                  {divisionProjects.length} Total
+                </span>
+              )}
             </div>
 
             {isWeb ? (
@@ -202,13 +207,15 @@ export default function DivisionWorkspace({
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#1E2125]">
                     <KineticCounter value={divisionProjects.length} />
                   </div>
-                  <div className="text-[#475569]">Catalog Entries</div>
+                  <div className="text-[#475569]">Live client projects</div>
                 </div>
                 <div>
                   <div className="font-mono text-2xl font-bold tabular-nums text-[#C4003B]">
                     <KineticCounter value={technologies.length} />
                   </div>
-                  <div className="text-[#475569]">Listed Technologies</div>
+                  <div className="text-[#475569]">
+                    Core technologies ({technologies.join(', ')})
+                  </div>
                 </div>
               </div>
             ) : (

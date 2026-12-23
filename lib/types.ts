@@ -7,6 +7,8 @@ export type ProjectStatus =
   | 'In Progress'
   | 'Completed Case Study'
   | 'Client Deliverable'
+  | 'Client project · In use'
+  | 'Client project · Live preview'
   | 'Live';
 
 export interface MiniPanelStat {
@@ -29,6 +31,33 @@ export interface ProjectChartItem {
   alt: string;
 }
 
+export interface DesignStepItem {
+  title: string;
+  body: string;
+}
+
+export interface BuiltTableRow {
+  area: string;
+  details: string;
+}
+
+export interface WebScreenItem {
+  id: string;
+  filename: string;
+  group: string;
+  caption: string;
+  src: string;
+  alt: string;
+}
+
+export interface StructureVisualItem {
+  id: string;
+  title: string;
+  caption: string;
+  src: string;
+  alt: string;
+}
+
 export interface ProjectAssetsConfig {
   folder: string;
   reportPdfPath?: string;
@@ -37,7 +66,11 @@ export interface ProjectAssetsConfig {
   presentationPdfPath?: string;
   readmeHtmlPath?: string;
   coverImagePath?: string;
+  bannerImagePath?: string;
+  caseStudyPdfPath?: string;
   charts?: ProjectChartItem[];
+  screens?: WebScreenItem[];
+  structureVisuals?: StructureVisualItem[];
 }
 
 export interface ProjectAssetAvailability {
@@ -48,7 +81,11 @@ export interface ProjectAssetAvailability {
   readmeHtml: boolean;
   readmeContent?: string;
   coverImage: boolean;
+  bannerImage?: boolean;
+  caseStudyPdf?: boolean;
   availableCharts: Record<string, boolean>;
+  availableScreens?: Record<string, boolean>;
+  availableStructureVisuals?: Record<string, boolean>;
 }
 
 export type ProjectAssetAvailabilityMap = Record<string, ProjectAssetAvailability>;
@@ -59,17 +96,25 @@ export interface Project {
   division: Division;
   category: string;
   cardLabel?: string;
+  cardHeaderLeft?: string;
+  cardHeaderRight?: string;
+  cardMiniTiles?: string[];
   status: ProjectStatus;
   shortDescription: string;
   overview: string;
   objective: string;
   methodology: string[];
+  designSteps?: DesignStepItem[];
+  builtTable?: BuiltTableRow[];
   keyFeatures: string[];
   technologies: string[];
   thumbnailUrl?: string;
   screenshots: string[];
   projectUrl?: string;
+  liveButtonLabel?: string;
+  liveNote?: string;
   githubUrl?: string;
+  readmeUrl?: string;
   results?: string[];
   roleBadge?: string;
   datasetNotice?: string;
@@ -89,6 +134,7 @@ export interface Project {
   assets?: ProjectAssetsConfig;
   visualTheme:
     | 'sig-ops'
+    | 'midnight-annies'
     | 'sig-auto'
     | 'portfolio-dev'
     | 'business-web'

@@ -41,112 +41,75 @@ export default function ProjectVisualPreview({
 
 function renderDomainArtwork(project: Project) {
   switch (project.visualTheme) {
-    case 'sig-ops':
+    case 'sig-ops': {
+      const tiles = project.cardMiniTiles ?? [
+        'Care Auto',
+        'Procurement & Logistics',
+        'Property Management',
+        'Business Hub',
+      ];
       return (
         <div className="flex h-full w-full flex-col justify-between p-4">
-          <div className="flex items-center justify-between border-b border-[#DCE1E4] pb-2">
-            <span className="font-mono text-[11px] font-medium text-[#FF014F]">
-              SIG · Operations Portal
+          <div className="flex items-center justify-between gap-2 border-b border-[#DCE1E4] pb-2">
+            <span className="font-mono text-[11px] font-semibold text-[#C4003B]">
+              {project.cardHeaderLeft || 'SIG, SA · Corporate Website'}
             </span>
-            <span className="font-mono text-[10px] text-[#64748B]">WordPress · JS</span>
+            <span className="shrink-0 font-mono text-[10px] font-medium text-[#475569]">
+              {project.cardHeaderRight || '7 pages · PT'}
+            </span>
           </div>
           <div className="grid grid-cols-2 gap-2.5 py-2">
-            {['Procurement', 'Logistics', 'Property Mgmt', 'Fleet Ops'].map((pillar) => (
+            {tiles.map((tile) => (
               <div
-                key={pillar}
-                className="rounded-md border border-[#DCE1E4] bg-white px-2.5 py-2 shadow-xs"
+                key={tile}
+                className="rounded-lg border border-[#DCE1E4] bg-white px-2.5 py-2 shadow-xs"
               >
                 <div className="mb-1 h-1 w-6 rounded bg-[#FF014F]" />
-                <div className="text-[11px] font-semibold text-[#1E2125]">{pillar}</div>
-              </div>
-            ))}
-          </div>
-          <div className="h-1.5 w-2/3 rounded bg-[#DCE1E4]" />
-        </div>
-      );
-
-    case 'sig-auto':
-      return (
-        <div className="flex h-full w-full flex-col justify-between p-4">
-          <div className="flex items-center justify-between border-b border-[#DCE1E4] pb-2">
-            <span className="font-mono text-[11px] font-medium text-[#FF014F]">
-              SIG Care Auto
-            </span>
-            <span className="font-mono text-[10px] text-[#64748B]">Fleet &amp; Parts</span>
-          </div>
-          <div className="space-y-2 py-2">
-            {[
-              { step: '01. Spare Parts Sourcing', w: 'w-4/5' },
-              { step: '02. Workshop Coordination', w: 'w-3/5' },
-              { step: '03. Maintenance Follow-Up', w: 'w-11/12' },
-            ].map((row) => (
-              <div key={row.step} className="space-y-1">
-                <div className="text-[11px] font-medium text-[#1E2125]">{row.step}</div>
-                <div className="h-1.5 w-full rounded bg-[#DCE1E4]">
-                  <div className={`h-1.5 rounded bg-[#FF014F] ${row.w}`} />
+                <div className="text-[11px] font-semibold leading-tight text-[#1E2125]">
+                  {tile}
                 </div>
               </div>
             ))}
           </div>
-          <div className="flex justify-between font-mono text-[10px] text-[#64748B]">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
-          </div>
+          <div className="h-1 w-2/3 rounded bg-[#DCE1E4]" />
         </div>
       );
+    }
 
-    case 'portfolio-dev':
+    case 'midnight-annies': {
+      const tiles = project.cardMiniTiles ?? [
+        'Order takeout',
+        'Reserve a table',
+        'Live music',
+        'Plan a visit',
+      ];
       return (
         <div className="flex h-full w-full flex-col justify-between p-4">
-          <div className="flex items-center justify-between border-b border-[#DCE1E4] pb-2">
-            <span className="font-mono text-[11px] font-medium text-[#FF014F]">
-              Dual-Division Architecture
+          <div className="flex items-center justify-between gap-2 border-b border-[#DCE1E4] pb-2">
+            <span className="font-mono text-[11px] font-semibold text-[#C4003B]">
+              {project.cardHeaderLeft || "Midnight Annie's · Restaurant Website"}
             </span>
-            <span className="font-mono text-[10px] text-[#64748B]">React · TS</span>
+            <span className="shrink-0 font-mono text-[10px] font-medium text-[#475569]">
+              {project.cardHeaderRight || 'EN · FR'}
+            </span>
           </div>
-          <div className="grid grid-cols-2 gap-3 py-3">
-            <div className="rounded-lg border border-[#FF014F]/30 bg-white p-3 shadow-xs">
-              <div className="text-xs font-semibold text-[#FF014F]">Web Dev</div>
-              <div className="mt-2 space-y-1">
-                <div className="h-1.5 w-full rounded bg-[#FF014F]/35" />
-                <div className="h-1.5 w-2/3 rounded bg-[#DCE1E4]" />
+          <div className="grid grid-cols-2 gap-2.5 py-2">
+            {tiles.map((tile) => (
+              <div
+                key={tile}
+                className="rounded-lg border border-[#DCE1E4] bg-white px-2.5 py-2 shadow-xs"
+              >
+                <div className="mb-1 h-1 w-6 rounded bg-[#FF014F]" />
+                <div className="text-[11px] font-semibold leading-tight text-[#1E2125]">
+                  {tile}
+                </div>
               </div>
-            </div>
-            <div className="rounded-lg border border-[#DCE1E4] bg-white p-3 shadow-xs">
-              <div className="text-xs font-semibold text-[#1E2125]">Data BI</div>
-              <div className="mt-2 space-y-1">
-                <div className="h-1.5 w-full rounded bg-[#3C3E41]/35" />
-                <div className="h-1.5 w-2/3 rounded bg-[#DCE1E4]" />
-              </div>
-            </div>
+            ))}
           </div>
-          <div className="h-1.5 w-1/2 rounded bg-[#DCE1E4]" />
+          <div className="h-1 w-2/3 rounded bg-[#DCE1E4]" />
         </div>
       );
-
-    case 'business-web':
-      return (
-        <div className="flex h-full w-full flex-col justify-between p-4">
-          <div className="flex items-center justify-between border-b border-[#DCE1E4] pb-2">
-            <span className="font-mono text-[11px] font-medium text-[#FF014F]">
-              Responsive Business Concept
-            </span>
-            <span className="font-mono text-[10px] text-[#64748B]">Lead Generation</span>
-          </div>
-          <div className="my-auto space-y-2.5 rounded-lg border border-[#DCE1E4] bg-white p-3 shadow-xs">
-            <div className="h-2.5 w-3/4 rounded bg-[#1E2125]" />
-            <div className="h-1.5 w-full rounded bg-[#CBD5E1]" />
-            <div className="h-1.5 w-4/5 rounded bg-[#E2E8F0]" />
-            <div className="pt-1">
-              <span className="inline-block rounded bg-[#FF014F] px-2.5 py-1 text-[10px] font-semibold text-white">
-                Contact CTA
-              </span>
-            </div>
-          </div>
-          <div className="h-1 w-1/3 rounded bg-[#DCE1E4]" />
-        </div>
-      );
+    }
 
     case 'data-cleaning':
       return (

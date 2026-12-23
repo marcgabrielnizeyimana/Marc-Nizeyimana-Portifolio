@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DATA_ANALYTICS_PROJECTS, PROJECT3_PUBLIC_ACCESS } from './data-projects';
+import { buildReadmeAssetMap, preprocessReadmeMarkdown } from './readme-utils';
+import { WEB_PROJECTS } from './web-projects';
 import { ProjectAssetAvailability, ProjectAssetAvailabilityMap } from './types';
 
 function fileExists(publicRelativePath?: string): boolean {
@@ -27,6 +29,42 @@ function readSafeText(publicRelativePath?: string): string | undefined {
 
 export function getDataProjectAssetAvailability(): ProjectAssetAvailabilityMap {
   const result: ProjectAssetAvailabilityMap = {};
+
+  for (const project of WEB_PROJECTS) {
+    const cfg = project.assets;
+    if (!cfg) continue;
+
+    const availableScreens: Record<string, boolean> = {};
+    for (const screen of cfg.screens ?? []) {
+      availableScreens[screen.id] = fileExists(screen.src);
+    }
+
+    const availableStructureVisuals: Record<string, boolean> = {};
+    for (const visual of cfg.structureVisuals ?? []) {
+      availableStructureVisuals[visual.id] = fileExists(visual.src);
+    }
+
+    const rawReadme = readSafeText(cfg.readmeHtmlPath);
+    const readmeContent =
+      rawReadme && cfg.readmeHtmlPath?.toLowerCase().endsWith('.md')
+        ? preprocessReadmeMarkdown(rawReadme, buildReadmeAssetMap(project))
+        : rawReadme;
+
+    result[project.id] = {
+      reportPdf: false,
+      reportDocx: false,
+      workbookXlsx: false,
+      presentationPdf: false,
+      readmeHtml: Boolean(rawReadme),
+      readmeContent,
+      coverImage: false,
+      bannerImage: fileExists(cfg.bannerImagePath),
+      caseStudyPdf: fileExists(cfg.caseStudyPdfPath),
+      availableCharts: {},
+      availableScreens,
+      availableStructureVisuals,
+    };
+  }
 
   for (const project of DATA_ANALYTICS_PROJECTS) {
     const cfg = project.assets;

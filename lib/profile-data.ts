@@ -51,7 +51,7 @@ export const PROFILE_DATA = {
   divisionIntro:
     'This portfolio is organized into two dedicated divisions—Web Development and Data Analytics—so recruiters, clients, and collaborators can explore each discipline in depth.',
   photoPath: '/assets/aistudio/dBzoI_3013f197.jpg',
-  cvPdfPath: '/assets/aistudio/Marc_Gabriel_Nizeyimana_2debbf18.pdf',
+  cvPdfPath: '/assets/aistudio/Marc_G_Nizeyimana_Resume_123dca35.pdf',
   contact: {
     email: 'marcgabrielnizeyimana@gmail.com',
     linkedin: 'https://www.linkedin.com/in/marcgabrielnizeyimana',

@@ -54,6 +54,7 @@ interface TiltCardProps {
   hoverY?: number;
   onMouseEnter?: () => void;
   onMouseLeave?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 export function TiltCard({
@@ -63,6 +64,7 @@ export function TiltCard({
   hoverY = -5,
   onMouseEnter,
   onMouseLeave,
+  onClick,
 }: TiltCardProps) {
   const prefersReduced = useReducedMotion();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -99,6 +101,7 @@ export function TiltCard({
       <div
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
+        onClick={onClick}
         className={className}
       >
         {children}
@@ -120,6 +123,7 @@ export function TiltCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={onMouseEnter}
       onMouseLeave={handleLeave}
+      onClick={onClick}
       className={className}
     >
       {children}

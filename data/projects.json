@@ -1,121 +1,548 @@
 [
   {
-    "id": "web-sig-operational-management",
-    "title": "SIG — Integrated Operational Management",
+    "id": "sig",
+    "title": "SIG — Integrated Operations Management",
     "division": "web",
-    "category": "Corporate Web Platform",
-    "status": "Editable Sample",
-    "shortDescription": "A corporate website concept for a Mozambican company providing operational management, procurement, logistics, property management, and automotive management services.",
-    "overview": "Editable sample project showcasing a multi-service corporate digital presence tailored for an integrated operational management firm in Mozambique. Designed to communicate service breadth clearly across procurement, logistics, property administration, and fleet oversight.",
-    "objective": "Present complex multi-sector B2B operational services through a structured information architecture that guides prospective enterprise clients to relevant service divisions and inquiry channels.",
-    "methodology": [
-      "Mapped core business lines into distinct service pillars: Operational Management, Procurement & Logistics, Property Management, and Automotive Management.",
-      "Structured page templates for WordPress CMS maintainability so non-technical staff can update service descriptions.",
-      "Designed responsive navigation and mobile-ready service overview cards using clean semantic HTML, CSS, and JavaScript."
+    "category": "Corporate Website",
+    "cardLabel": "Corporate Website · Client Project",
+    "cardHeaderLeft": "SIG, SA · Corporate Website",
+    "cardHeaderRight": "7 pages · PT",
+    "cardMiniTiles": [
+      "Care Auto",
+      "Procurement & Logistics",
+      "Property Management",
+      "Business Hub"
     ],
-    "keyFeatures": [
-      "Service pillar directory covering logistics, procurement, property, and fleet management",
-      "Structured WordPress-ready content layout for editable corporate updates",
-      "Responsive multi-device navigation and inquiry callout sections",
-      "Bilingual-ready layout structure for corporate audiences"
+    "status": "Client project · In use",
+    "shortDescription": "A seven-page corporate website for SIG, SA, a Mozambican company that manages vehicles, purchasing, properties and office space for businesses, NGOs, expatriates and private clients. It explains four complex services in plain language and turns visitors into service requests.",
+    "overview": "I designed and built the website for SIG, SA (Serviços Integrados de Gestão Operacional). The page copy is in Portuguese. The site has seven pages: Home, About, Care Auto, Procurement, Property Management, Business Hub and Contact, with a shared header and footer and an active-menu state.",
+    "objective": "SIG offers four different services, which is hard to explain in one site. The goal was to make a complicated, multi-service company easy to understand and easy to hire. One message repeats on every page: \"Nós gerimos a complexidade por si.\" (We manage the complexity for you.)",
+    "methodology": [],
+    "designSteps": [
+      {
+        "title": "One message, many pages.",
+        "body": "The same sentence ends every page so the brand promise is remembered."
+      },
+      {
+        "title": "Problem first.",
+        "body": "Each service page opens with the customer's problem in plain words, then the promise, then a clear list of what is included."
+      },
+      {
+        "title": "A colour per service.",
+        "body": "A soft tint and icon colour tells a visitor which service they are reading, without a label."
+      },
+      {
+        "title": "Always a next step.",
+        "body": "\"Request service\" buttons within one scroll, WhatsApp and click-to-call, and a contact form with name or organisation, phone, email, city, client type, service of interest, message and a privacy-consent checkbox."
+      },
+      {
+        "title": "Trust signals.",
+        "body": "An ethical-commitment card, an explanation of the supervised process, a four-step method (Get in touch → Assessment and planning → Controlled execution → Delivery and report) and full contact details on every page."
+      }
+    ],
+    "builtTable": [
+      {
+        "area": "UI design",
+        "details": "layouts, colour, type, spacing, icons per service"
+      },
+      {
+        "area": "Front-end development",
+        "details": "seven linked pages, shared header and footer, active-menu state, photo slideshows on service pages, scroll-reveal animations, contact form with required fields"
+      },
+      {
+        "area": "Content structure",
+        "details": "one page per service: problem, promise, checklist"
+      },
+      {
+        "area": "Conversion design",
+        "details": "request buttons, WhatsApp, call, form"
+      },
+      {
+        "area": "Delivery",
+        "details": "built for a live business and deployed for client use"
+      }
+    ],
+    "keyFeatures": [],
+    "keyResultStats": [
+      {
+        "value": "7",
+        "label": "pages",
+        "accent": true
+      },
+      {
+        "value": "4",
+        "label": "services"
+      },
+      {
+        "value": "4",
+        "label": "conversion paths (request buttons, WhatsApp, click-to-call, contact form)",
+        "accent": true
+      },
+      {
+        "value": "1",
+        "label": "message repeated site-wide"
+      }
+    ],
+    "skillsDemonstrated": [
+      "Web design",
+      "Front-end development",
+      "UI components",
+      "Information architecture",
+      "Conversion-focused design",
+      "Forms and UX",
+      "B2B copy structure",
+      "Working with a client",
+      "Deployment"
     ],
     "technologies": [
       "HTML",
       "CSS",
-      "JavaScript",
-      "WordPress"
+      "JavaScript"
     ],
+    "projectUrl": "https://sigmz.com/",
+    "liveButtonLabel": "Visit Live Site",
+    "githubUrl": "https://github.com/marcgabrielnizeyimana/SIG",
+    "readmeUrl": "https://github.com/marcgabrielnizeyimana/SIG/blob/main/README.md",
+    "assets": {
+      "folder": "sig",
+      "bannerImagePath": "/assets/sig/banner.jpg",
+      "caseStudyPdfPath": "/assets/sig/case-study.pdf",
+      "readmeHtmlPath": "/assets/sig/readme.html",
+      "screens": [
+        {
+          "id": "01",
+          "filename": "01_home_hero.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Hero",
+          "src": "/assets/sig/screens/01_home_hero.jpg",
+          "alt": "SIG corporate website home page hero section"
+        },
+        {
+          "id": "02",
+          "filename": "02_home.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Section 2",
+          "src": "/assets/sig/screens/02_home.jpg",
+          "alt": "SIG corporate website home page section 2"
+        },
+        {
+          "id": "03",
+          "filename": "03_home.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Section 3",
+          "src": "/assets/sig/screens/03_home.jpg",
+          "alt": "SIG corporate website home page section 3"
+        },
+        {
+          "id": "04",
+          "filename": "04_home.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Section 4",
+          "src": "/assets/sig/screens/04_home.jpg",
+          "alt": "SIG corporate website home page section 4"
+        },
+        {
+          "id": "05",
+          "filename": "05_home.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Section 5",
+          "src": "/assets/sig/screens/05_home.jpg",
+          "alt": "SIG corporate website home page section 5"
+        },
+        {
+          "id": "06",
+          "filename": "06_home.jpg",
+          "group": "Home (01–06)",
+          "caption": "Home — Section 6",
+          "src": "/assets/sig/screens/06_home.jpg",
+          "alt": "SIG corporate website home page section 6"
+        },
+        {
+          "id": "07",
+          "filename": "07_about.jpg",
+          "group": "About (07–08)",
+          "caption": "About — Section 1",
+          "src": "/assets/sig/screens/07_about.jpg",
+          "alt": "SIG corporate website about page section 1"
+        },
+        {
+          "id": "08",
+          "filename": "08_about.jpg",
+          "group": "About (07–08)",
+          "caption": "About — Section 2",
+          "src": "/assets/sig/screens/08_about.jpg",
+          "alt": "SIG corporate website about page section 2"
+        },
+        {
+          "id": "09",
+          "filename": "09_care_auto.jpg",
+          "group": "Care Auto (09–10)",
+          "caption": "Care Auto — Section 1",
+          "src": "/assets/sig/screens/09_care_auto.jpg",
+          "alt": "SIG Care Auto service page section 1"
+        },
+        {
+          "id": "10",
+          "filename": "10_care_auto.jpg",
+          "group": "Care Auto (09–10)",
+          "caption": "Care Auto — Section 2",
+          "src": "/assets/sig/screens/10_care_auto.jpg",
+          "alt": "SIG Care Auto service page section 2"
+        },
+        {
+          "id": "11",
+          "filename": "11_procurement.jpg",
+          "group": "Procurement (11–12)",
+          "caption": "Procurement — Section 1",
+          "src": "/assets/sig/screens/11_procurement.jpg",
+          "alt": "SIG Procurement & Logistics service page section 1"
+        },
+        {
+          "id": "12",
+          "filename": "12_procurement.jpg",
+          "group": "Procurement (11–12)",
+          "caption": "Procurement — Section 2",
+          "src": "/assets/sig/screens/12_procurement.jpg",
+          "alt": "SIG Procurement & Logistics service page section 2"
+        },
+        {
+          "id": "13",
+          "filename": "13_property_management.jpg",
+          "group": "Property Management (13–14)",
+          "caption": "Property Management — Section 1",
+          "src": "/assets/sig/screens/13_property_management.jpg",
+          "alt": "SIG Property Management service page section 1"
+        },
+        {
+          "id": "14",
+          "filename": "14_property_management.jpg",
+          "group": "Property Management (13–14)",
+          "caption": "Property Management — Section 2",
+          "src": "/assets/sig/screens/14_property_management.jpg",
+          "alt": "SIG Property Management service page section 2"
+        },
+        {
+          "id": "15",
+          "filename": "15_business_hub.jpg",
+          "group": "Business Hub (15–16)",
+          "caption": "Business Hub — Section 1",
+          "src": "/assets/sig/screens/15_business_hub.jpg",
+          "alt": "SIG Business Hub service page section 1"
+        },
+        {
+          "id": "16",
+          "filename": "16_business_hub.jpg",
+          "group": "Business Hub (15–16)",
+          "caption": "Business Hub — Section 2",
+          "src": "/assets/sig/screens/16_business_hub.jpg",
+          "alt": "SIG Business Hub service page section 2"
+        },
+        {
+          "id": "17",
+          "filename": "17_contact.jpg",
+          "group": "Contact (17)",
+          "caption": "Contact",
+          "src": "/assets/sig/screens/17_contact.jpg",
+          "alt": "SIG corporate website contact page and service request form"
+        },
+        {
+          "id": "18",
+          "filename": "18_footer.jpg",
+          "group": "Footer (18)",
+          "caption": "Footer",
+          "src": "/assets/sig/screens/18_footer.jpg",
+          "alt": "SIG corporate website shared footer"
+        }
+      ],
+      "structureVisuals": [
+        {
+          "id": "site-map",
+          "title": "Site Map",
+          "caption": "The seven pages",
+          "src": "/assets/sig/site_map.png",
+          "alt": "Site map diagram showing the seven pages of the SIG corporate website"
+        },
+        {
+          "id": "service-lines",
+          "title": "Service Lines",
+          "caption": "The four services",
+          "src": "/assets/sig/service_lines.png",
+          "alt": "Diagram of the four SIG service lines: Care Auto, Procurement & Logistics, Property Management, and Business Hub"
+        },
+        {
+          "id": "design-language",
+          "title": "Design Language",
+          "caption": "Colours, type, components",
+          "src": "/assets/sig/design_language.png",
+          "alt": "SIG design language sheet showing colours, typography, and UI components"
+        }
+      ]
+    },
     "screenshots": [],
     "visualTheme": "sig-ops",
     "createdAt": "2026-01-15T10:00:00.000Z",
-    "updatedAt": "2026-01-15T10:00:00.000Z"
+    "updatedAt": "2026-06-01T10:00:00.000Z"
   },
   {
-    "id": "web-sig-care-auto",
-    "title": "SIG Care Auto",
+    "id": "midnight-annies",
+    "title": "Midnight Annie's — Restaurant & Cocktail Bar",
     "division": "web",
-    "category": "Automotive Service Web App",
-    "status": "Editable Sample",
-    "shortDescription": "A professional automotive management service website focused on vehicle management, procurement of spare parts, workshop coordination, and vehicle maintenance follow-up.",
-    "overview": "Editable sample web project built around specialized automotive care and fleet support workflows—helping organizations and vehicle owners understand spare-parts sourcing, scheduled servicing, and workshop coordination.",
-    "objective": "Provide a clear, trustworthy service portal highlighting end-to-end vehicle lifecycle support from parts procurement to preventive maintenance follow-up.",
-    "methodology": [
-      "Defined user flows for fleet coordinators and individual vehicle owners seeking maintenance scheduling or spare-part sourcing.",
-      "Built modular service sections highlighting preventive maintenance tracking, workshop coordination, and parts procurement.",
-      "Implemented interactive front-end interactions and responsive layout patterns in vanilla HTML, CSS, and JavaScript."
+    "category": "Restaurant & Bar Website",
+    "cardLabel": "Restaurant & Bar Website · Client Project",
+    "cardHeaderLeft": "Midnight Annie's · Restaurant Website",
+    "cardHeaderRight": "EN · FR",
+    "cardMiniTiles": [
+      "Order takeout",
+      "Reserve a table",
+      "Live music",
+      "Plan a visit"
     ],
-    "keyFeatures": [
-      "Dedicated service workflows for spare-parts procurement and workshop coordination",
-      "Maintenance follow-up schedule presentation and service request structure",
-      "Clean responsive layout optimized for desktop and mobile browsers"
+    "status": "Client project · Live preview",
+    "shortDescription": "A complete website for a restaurant, cocktail bar and live-music venue in Winnipeg Beach, Manitoba: filterable menu and takeout ordering, table reservations, live-music events, accessibility information, and everything a guest needs to plan a visit. Available in English and French.",
+    "overview": "I designed and built the website for Midnight Annie's, a restaurant, cocktail bar and live-music venue at 46 Main St, Winnipeg Beach, Manitoba. The page has 16 sections, from the hero to the footer, with a language switch (English/French) in the header.",
+    "objective": "Turn visitors into diners: order takeout, book a table, or come to a live-music night. Guests include locals, beachgoers and visitors across Manitoba, including people with accessibility needs.",
+    "methodology": [],
+    "designSteps": [
+      {
+        "title": "Food first.",
+        "body": "Large photography leads every section, so the site sells the experience before it explains it."
+      },
+      {
+        "title": "One accent colour.",
+        "body": "Gold marks everything clickable or important (buttons, labels, ratings), so guests learn where to look."
+      },
+      {
+        "title": "Calm structure.",
+        "body": "Every section follows one pattern: small gold label, serif heading, thin divider, short intro, content."
+      },
+      {
+        "title": "Organised around guest goals.",
+        "body": "Order, reserve, see what's on, plan the visit — not around the restaurant's internal structure."
+      },
+      {
+        "title": "Practical information is never hidden.",
+        "body": "Phone, hours and address appear in the top bar, the reservation panel, the location section and the footer. Accessibility has its own section, \"Designed for Every Guest\"."
+      }
+    ],
+    "builtTable": [
+      {
+        "area": "UI design",
+        "details": "layout, colour, type, spacing, cards, buttons, section rhythm"
+      },
+      {
+        "area": "Front-end development",
+        "details": "filterable menu tabs, carousel and testimonial slider, FAQ accordion, reservation form, cart-style order buttons, language switch"
+      },
+      {
+        "area": "Content structure",
+        "details": "menu, events, hours and accessibility details turned into scannable sections"
+      },
+      {
+        "area": "Integrations",
+        "details": "embedded Google Map with directions, social links, newsletter sign-up"
+      },
+      {
+        "area": "Delivery",
+        "details": "built for a live business and deployed on Vercel for preview"
+      }
+    ],
+    "keyFeatures": [],
+    "keyResultStats": [
+      {
+        "value": "16",
+        "label": "page sections",
+        "accent": true
+      },
+      {
+        "value": "2",
+        "label": "languages (EN, FR)"
+      },
+      {
+        "value": "8",
+        "label": "menu categories",
+        "accent": true
+      },
+      {
+        "value": "4",
+        "label": "ways to act (order, reserve, live music, visit)"
+      }
+    ],
+    "skillsDemonstrated": [
+      "Web design",
+      "Front-end development",
+      "UI components",
+      "Information architecture",
+      "Accessibility-minded content",
+      "Forms and UX",
+      "Working with a client",
+      "Deployment (Vercel)"
     ],
     "technologies": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
+    "projectUrl": "https://midnight-annie-s.vercel.app/",
+    "liveButtonLabel": "Open Live Preview",
+    "liveNote": "Provisional preview deployment; the client uses the site.",
+    "githubUrl": "https://github.com/marcgabrielnizeyimana/Midnight-Annie-s",
+    "readmeUrl": "https://github.com/marcgabrielnizeyimana/Midnight-Annie-s/blob/main/README.md",
+    "assets": {
+      "folder": "midnight-annies",
+      "bannerImagePath": "/assets/midnight-annies/banner.jpg",
+      "caseStudyPdfPath": "/assets/midnight-annies/case-study.pdf",
+      "readmeHtmlPath": "/assets/midnight-annies/readme.html",
+      "screens": [
+        {
+          "id": "01",
+          "filename": "01_hero.jpg",
+          "group": "Hero (01)",
+          "caption": "Hero",
+          "src": "/assets/midnight-annies/screens/01_hero.jpg",
+          "alt": "Midnight Annie's restaurant website hero section"
+        },
+        {
+          "id": "02",
+          "filename": "02_menu.jpg",
+          "group": "Menu (02–03)",
+          "caption": "Menu — Section 1",
+          "src": "/assets/midnight-annies/screens/02_menu.jpg",
+          "alt": "Midnight Annie's filterable menu section 1"
+        },
+        {
+          "id": "03",
+          "filename": "03_menu.jpg",
+          "group": "Menu (02–03)",
+          "caption": "Menu — Section 2",
+          "src": "/assets/midnight-annies/screens/03_menu.jpg",
+          "alt": "Midnight Annie's filterable menu section 2"
+        },
+        {
+          "id": "04",
+          "filename": "04_takeout.jpg",
+          "group": "Takeout (04)",
+          "caption": "Takeout",
+          "src": "/assets/midnight-annies/screens/04_takeout.jpg",
+          "alt": "Midnight Annie's takeout ordering section"
+        },
+        {
+          "id": "05",
+          "filename": "05_about_services.jpg",
+          "group": "About & services (05)",
+          "caption": "About & services",
+          "src": "/assets/midnight-annies/screens/05_about_services.jpg",
+          "alt": "Midnight Annie's about and services section"
+        },
+        {
+          "id": "06",
+          "filename": "06_featured.jpg",
+          "group": "Featured & promos (06–07)",
+          "caption": "Featured",
+          "src": "/assets/midnight-annies/screens/06_featured.jpg",
+          "alt": "Midnight Annie's featured items section"
+        },
+        {
+          "id": "07",
+          "filename": "07_promos.jpg",
+          "group": "Featured & promos (06–07)",
+          "caption": "Promos",
+          "src": "/assets/midnight-annies/screens/07_promos.jpg",
+          "alt": "Midnight Annie's promotions section"
+        },
+        {
+          "id": "08",
+          "filename": "08_reservation.jpg",
+          "group": "Reservation (08)",
+          "caption": "Reservation",
+          "src": "/assets/midnight-annies/screens/08_reservation.jpg",
+          "alt": "Midnight Annie's table reservation panel"
+        },
+        {
+          "id": "09",
+          "filename": "09_live_music.jpg",
+          "group": "Live music (09–10)",
+          "caption": "Live music — Section 1",
+          "src": "/assets/midnight-annies/screens/09_live_music.jpg",
+          "alt": "Midnight Annie's live music events section 1"
+        },
+        {
+          "id": "10",
+          "filename": "10_live_music.jpg",
+          "group": "Live music (09–10)",
+          "caption": "Live music — Section 2",
+          "src": "/assets/midnight-annies/screens/10_live_music.jpg",
+          "alt": "Midnight Annie's live music events section 2"
+        },
+        {
+          "id": "11",
+          "filename": "11_accessibility.jpg",
+          "group": "Accessibility (11)",
+          "caption": "Designed for Every Guest",
+          "src": "/assets/midnight-annies/screens/11_accessibility.jpg",
+          "alt": "Midnight Annie's accessibility section: Designed for Every Guest"
+        },
+        {
+          "id": "12",
+          "filename": "12_reviews.jpg",
+          "group": "Reviews (12)",
+          "caption": "Reviews",
+          "src": "/assets/midnight-annies/screens/12_reviews.jpg",
+          "alt": "Midnight Annie's guest reviews slider"
+        },
+        {
+          "id": "13",
+          "filename": "13_location_hours.jpg",
+          "group": "Location & hours (13)",
+          "caption": "Location & hours",
+          "src": "/assets/midnight-annies/screens/13_location_hours.jpg",
+          "alt": "Midnight Annie's location, map, and opening hours section"
+        },
+        {
+          "id": "14",
+          "filename": "14_faq.jpg",
+          "group": "FAQ (14)",
+          "caption": "FAQ",
+          "src": "/assets/midnight-annies/screens/14_faq.jpg",
+          "alt": "Midnight Annie's FAQ accordion section"
+        },
+        {
+          "id": "15",
+          "filename": "15_community.jpg",
+          "group": "Community & footer (15–16)",
+          "caption": "Community",
+          "src": "/assets/midnight-annies/screens/15_community.jpg",
+          "alt": "Midnight Annie's community and newsletter section"
+        },
+        {
+          "id": "16",
+          "filename": "16_footer.jpg",
+          "group": "Community & footer (15–16)",
+          "caption": "Footer",
+          "src": "/assets/midnight-annies/screens/16_footer.jpg",
+          "alt": "Midnight Annie's website footer"
+        }
+      ],
+      "structureVisuals": [
+        {
+          "id": "visitor-journeys",
+          "title": "Visitor Journeys",
+          "caption": "Order, reserve, live music, and plan a visit",
+          "src": "/assets/midnight-annies/visitor_journeys.png",
+          "alt": "Diagram mapping visitor journeys across Midnight Annie's website"
+        },
+        {
+          "id": "design-language",
+          "title": "Design Language",
+          "caption": "Colours, type, components",
+          "src": "/assets/midnight-annies/design_language.png",
+          "alt": "Midnight Annie's design language sheet showing gold accent, serif headings, and UI components"
+        }
+      ]
+    },
     "screenshots": [],
-    "visualTheme": "sig-auto",
+    "visualTheme": "midnight-annies",
     "createdAt": "2026-02-01T10:00:00.000Z",
-    "updatedAt": "2026-02-01T10:00:00.000Z"
-  },
-  {
-    "id": "web-personal-portfolio",
-    "title": "Personal Portfolio Website",
-    "division": "web",
-    "category": "Interactive Dual-Discipline Portfolio",
-    "status": "Editable Sample",
-    "shortDescription": "A personal portfolio website designed to showcase web development projects, technical skills, and professional experience.",
-    "overview": "Editable sample entry representing a modern React and TypeScript portfolio architecture with strict type safety, reusable UI modules, and clear separation between technical disciplines.",
-    "objective": "Create a recruiter- and client-ready digital hub that demonstrates frontend engineering craft, responsive layout discipline, and structured project storytelling.",
-    "methodology": [
-      "Architected reusable TypeScript data schemas and modular UI components for project cards, filters, and detail views.",
-      "Applied responsive grid systems and accessible keyboard-navigable dialogs.",
-      "Built clean visual hierarchy balancing interactive presentation with readable technical documentation."
-    ],
-    "keyFeatures": [
-      "Typed project catalog with division separation and filtering",
-      "Interactive project exploration modal with full methodology breakdown",
-      "Responsive component library with accessible focus management"
-    ],
-    "technologies": [
-      "React",
-      "TypeScript",
-      "CSS"
-    ],
-    "screenshots": [],
-    "visualTheme": "portfolio-dev",
-    "createdAt": "2026-02-15T10:00:00.000Z",
-    "updatedAt": "2026-02-15T10:00:00.000Z"
-  },
-  {
-    "id": "web-business-website-concept",
-    "title": "Business Website Concept",
-    "division": "web",
-    "category": "Small Business & Lead Generation",
-    "status": "Editable Sample",
-    "shortDescription": "A responsive website concept created for a small business, focused on professional presentation, user experience, and lead generation.",
-    "overview": "Editable sample template designed for growing small businesses seeking a credible online presence that converts visitors into qualified inquiries without unnecessary complexity.",
-    "objective": "Establish clear value-proposition communication, fast mobile readability, and friction-free contact pathways for local and regional service businesses.",
-    "methodology": [
-      "Structured above-the-fold messaging around customer needs, core service offerings, and direct contact calls to action.",
-      "Implemented mobile-first CSS layout grids and lightweight JavaScript interactions.",
-      "Focused on accessible typography, contrast, and semantic HTML landmarks."
-    ],
-    "keyFeatures": [
-      "Clear value-proposition hero and structured service overview",
-      "Lead-capture contact section with accessible form controls",
-      "Lightweight, fast-loading HTML, CSS, and JavaScript implementation"
-    ],
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript"
-    ],
-    "screenshots": [],
-    "visualTheme": "business-web",
-    "createdAt": "2026-03-01T10:00:00.000Z",
-    "updatedAt": "2026-03-01T10:00:00.000Z"
+    "updatedAt": "2026-06-01T10:00:00.000Z"
   },
   {
     "id": "data-cleaning-case-study",

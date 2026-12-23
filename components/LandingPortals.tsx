@@ -295,7 +295,11 @@ export default function LandingPortals({
                 hoverY={-6}
                 onMouseEnter={() => setHoveredPortal('web')}
                 onMouseLeave={() => setHoveredPortal(null)}
-                className="neu-surface group relative flex h-full flex-col justify-between rounded-2xl p-5 sm:p-7"
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('button, a')) return;
+                  onSelectDivision('web');
+                }}
+                className="neu-surface group relative flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 transition-shadow hover:shadow-lg sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs">
@@ -313,7 +317,7 @@ export default function LandingPortals({
                     <WebPortalVisual hovered={hoveredPortal === 'web'} />
                   </div>
 
-                  <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#1E2125] sm:text-[1.75rem]">
+                  <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#1E2125] transition-colors group-hover:text-[#FF014F] sm:text-[1.75rem]">
                     Web Developer
                   </h2>
 
@@ -333,7 +337,10 @@ export default function LandingPortals({
                     type="button"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => onSelectDivision('web')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectDivision('web');
+                    }}
                     className="neu-button-rose inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F] sm:w-auto"
                   >
                     <span>Explore Web Development</span>
@@ -350,7 +357,11 @@ export default function LandingPortals({
                 hoverY={-6}
                 onMouseEnter={() => setHoveredPortal('data')}
                 onMouseLeave={() => setHoveredPortal(null)}
-                className="neu-surface group relative flex h-full flex-col justify-between rounded-2xl p-5 sm:p-7"
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('button, a')) return;
+                  onSelectDivision('data');
+                }}
+                className="neu-surface group relative flex h-full cursor-pointer flex-col justify-between rounded-2xl p-5 transition-shadow hover:shadow-lg sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs">
@@ -374,7 +385,7 @@ export default function LandingPortals({
                     />
                   </div>
 
-                  <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#1E2125] sm:text-[1.75rem]">
+                  <h2 className="mt-6 text-2xl font-bold tracking-tight text-[#1E2125] transition-colors group-hover:text-[#FF014F] sm:text-[1.75rem]">
                     Data Analyst
                   </h2>
 
@@ -394,7 +405,10 @@ export default function LandingPortals({
                     type="button"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => onSelectDivision('data')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectDivision('data');
+                    }}
                     className="neu-button-rose inline-flex min-h-[44px] w-full items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF014F] sm:w-auto"
                   >
                     <span>Explore Data Analytics</span>

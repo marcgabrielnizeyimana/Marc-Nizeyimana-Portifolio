@@ -14,10 +14,20 @@ export const ALLOWED_STATUSES: ProjectStatus[] = [
   'In Progress',
   'Completed Case Study',
   'Client Deliverable',
+  'Client project · In use',
+  'Client project · Live preview',
   'Live',
 ];
 
-export type ModalTabId = 'report' | 'charts' | 'presentation' | 'readme';
+export type ModalTabId =
+  | 'report'
+  | 'charts'
+  | 'presentation'
+  | 'readme'
+  | 'screens'
+  | 'structure'
+  | 'built'
+  | 'case-study';
 
 export function filterProjects(
   projects: Project[],
@@ -51,8 +61,10 @@ export function filterProjects(
         project.roleBadge || '',
         project.shortDescription,
         project.overview,
+        project.objective,
         project.status,
         ...project.technologies,
+        ...(project.skillsDemonstrated ?? []),
       ]
         .join(' ')
         .toLowerCase();
@@ -151,6 +163,17 @@ export function getVisibleModalTabs(
   availability?: ProjectAssetAvailability,
   project3PublicAccess = false
 ): ModalTabId[] {
+  if (project.division === 'web') {
+    const hasCaseStudy = Boolean(project.designSteps?.length || project.builtTable?.length);
+    if (!hasCaseStudy) return [];
+    const tabs: ModalTabId[] = ['screens', 'structure', 'built'];
+    if (availability?.caseStudyPdf) {
+      tabs.push('case-study');
+    }
+    tabs.push('readme');
+    return tabs;
+  }
+
   if (project.division !== 'data') return [];
 
   if (project.isClientDeliverable) {
@@ -247,14 +270,16 @@ export function buildMailtoHref(input: ContactFormInput, recipient: string): str
 }
 
 export function getStatusDisplayLabel(project: Project): string {
+  if (
+    project.status === 'Client project · In use' ||
+    project.status === 'Client project · Live preview' ||
+    project.status === 'Live' ||
+    project.status === 'Completed Case Study' ||
+    project.status === 'Client Deliverable'
+  ) {
+    return project.status;
+  }
   if (!project.projectUrl && !project.githubUrl) {
-    if (
-      project.status === 'Live' ||
-      project.status === 'Completed Case Study' ||
-      project.status === 'Client Deliverable'
-    ) {
-      return project.status;
-    }
     return `${project.status} · Coming soon`;
   }
   return project.status;
